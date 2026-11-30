@@ -28,7 +28,7 @@ No hace falta instalar Java ni PostgreSQL: Docker Compose compila la aplicación
 ├── api1-bola/            # Un directorio por cada riesgo seleccionado
 │   ├── README.md         # Descripción del caso, arranque y pasos de la ficha de prueba
 │   ├── postman/          # Colección de Postman con las peticiones de la ficha
-│   ├── evidencias/       # Capturas, exportaciones y logs de las ejecuciones de la ficha
+│   ├── evidencias/       # Capturas y logs de las ejecuciones de la ficha
 │   ├── vulnerable/       # Proyecto Spring Boot independiente
 │   └── corregido/        # Proyecto Spring Boot independiente
 └── …
