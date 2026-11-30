@@ -22,6 +22,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 /**
@@ -35,6 +36,10 @@ import jakarta.servlet.http.HttpServletResponse;
  * Nunca se devuelven trazas ni mensajes internos: los errores inesperados se registran
  * en el log y el cliente solo recibe un mensaje genérico.
  *
+ * <p>Los accesos rechazados (401, 403 y 404) se registran en el log como {@code WARN}, con el usuario,
+ * el método y la ruta. Así se puede detectar, por ejemplo, a un usuario que va probando ids de pedidos
+ * ajenos, aunque la respuesta que recibe sea la misma que para un pedido inexistente.
+ *
  * Al heredar de {@link ResponseEntityExceptionHandler}, los errores propios de Spring MVC
  * (JSON mal formado, método no permitido, etc.) también salen en este formato.
  */
@@ -43,9 +48,20 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
+    /**
+     * El recurso no existe o es de otro usuario. La respuesta es la misma en los dos casos,
+     * pero queda registrada en el log.
+     */
     @ExceptionHandler(RecursoNoEncontradoException.class)
-    public ProblemDetail recursoNoEncontrado(RecursoNoEncontradoException ex) {
+    public ProblemDetail recursoNoEncontrado(RecursoNoEncontradoException ex, HttpServletRequest request) {
+        log.warn("Recurso no encontrado o ajeno: usuario={} peticion={} {} detalle=\"{}\"",
+                usuario(request), request.getMethod(), paraLog(request.getRequestURI()), ex.getMessage());
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+    }
+
+    @ExceptionHandler(PeticionNoValidaException.class)
+    public ProblemDetail peticionNoValida(PeticionNoValidaException ex) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
     }
 
     @ExceptionHandler(OperacionNoValidaException.class)
@@ -89,7 +105,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
      * La configuración de seguridad redirige aquí estos errores (ver {@code SecurityConfig}).
      */
     @ExceptionHandler(AuthenticationException.class)
-    public ProblemDetail noAutenticado(AuthenticationException ex, HttpServletResponse response) {
+    public ProblemDetail noAutenticado(AuthenticationException ex, HttpServletRequest request,
+            HttpServletResponse response) {
+        // El motivo (token ausente, firma no válida, caducado...) se registra; el token nunca
+        log.warn("Petición sin autenticar o con token no válido: peticion={} {} motivo=\"{}\"",
+                request.getMethod(), paraLog(request.getRequestURI()), ex.getMessage());
         response.setHeader(HttpHeaders.WWW_AUTHENTICATE, "Bearer");
         return ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED,
                 "Se necesita un token de acceso válido");
@@ -97,7 +117,9 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     /** Usuario autenticado sin permiso para la ruta (por ejemplo, un USER en una ruta de ADMIN). */
     @ExceptionHandler(AccessDeniedException.class)
-    public ProblemDetail accesoDenegado(AccessDeniedException ex) {
+    public ProblemDetail accesoDenegado(AccessDeniedException ex, HttpServletRequest request) {
+        log.warn("Acceso denegado: usuario={} peticion={} {}",
+                usuario(request), request.getMethod(), paraLog(request.getRequestURI()));
         return ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, "No tienes permiso para esta operación");
     }
 
@@ -122,5 +144,18 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
                 "La petición contiene datos no válidos");
         problema.setProperty("errores", errores);
         return handleExceptionInternal(ex, problema, headers, HttpStatus.BAD_REQUEST, request);
+    }
+
+    /** Usuario autenticado de la petición (el {@code sub} del JWT), o «anónimo» si no hay ninguno. */
+    private static String usuario(HttpServletRequest request) {
+        return request.getRemoteUser() == null ? "anónimo" : paraLog(request.getRemoteUser());
+    }
+
+    /**
+     * Prepara para el log un dato que envía el cliente: sustituye los saltos de línea para que nadie
+     * pueda inyectar líneas falsas en el log (CWE-117).
+     */
+    private static String paraLog(String valor) {
+        return valor == null ? null : valor.replaceAll("[\\r\\n]", "_");
     }
 }

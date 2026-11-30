@@ -15,7 +15,7 @@ INSERT INTO productos (id, nombre, descripcion, precio, stock) VALUES
     (2, 'Ratón inalámbrico',  'Ratón óptico inalámbrico de 2,4 GHz',          24.50, 40),
     (3, 'Monitor 27"',        'Monitor IPS de 27 pulgadas y resolución QHD', 249.00, 10),
     (4, 'Auriculares',        'Auriculares de diadema con micrófono',         59.99, 30),
-    (5, 'Webcam HD',          'Cámara web 1080p con micrófono integrado',     45.00, 15),
+    (5, 'Webcam HD',          'Cámara web 1080p con micrófono integrado',     45.00,  3),  -- Poco stock: sirve para probar el 409 «stock insuficiente»
     (6, 'Disco SSD 1 TB',     'Unidad SSD NVMe de 1 TB',                      89.90, 20),
     (7, 'Alfombrilla',        'Alfombrilla de escritorio de tela',            12.00, 60),
     (8, 'Hub USB-C',          'Concentrador USB-C con 4 puertos',             34.95, 35);

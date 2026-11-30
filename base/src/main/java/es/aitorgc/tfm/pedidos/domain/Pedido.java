@@ -29,7 +29,7 @@ public class Pedido {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    /** Propietario del pedido. Se usa para comprobar que el pedido pertenece al usuario autenticado. */
+    /** Propietario del pedido: el usuario que lo creó. */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "usuario_id", nullable = false)
     private Usuario usuario;

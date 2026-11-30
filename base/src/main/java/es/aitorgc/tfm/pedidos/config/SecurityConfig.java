@@ -72,7 +72,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.PUT, "/api/productos/*").hasRole(ADMIN)
                         .requestMatchers(HttpMethod.DELETE, "/api/productos/*").hasRole(ADMIN)
 
-                        // Pedidos: cualquier usuario autenticado; el servicio comprueba el propietario
+                        // Pedidos: cualquier usuario autenticado. Aquí no se puede saber de quién es cada
+                        // pedido: esa comprobación depende de los datos y corresponde al servicio
                         .requestMatchers(HttpMethod.GET, "/api/pedidos", "/api/pedidos/*").hasAnyRole(USER, ADMIN)
                         .requestMatchers(HttpMethod.POST, "/api/pedidos", "/api/pedidos/*/cancelacion").hasAnyRole(USER, ADMIN)
 

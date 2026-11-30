@@ -28,6 +28,7 @@ No hace falta instalar Java ni PostgreSQL: Docker Compose compila la aplicación
 ├── api1-bola/            # Un directorio por cada riesgo seleccionado
 │   ├── README.md         # Descripción del caso, arranque y pasos de la ficha de prueba
 │   ├── postman/          # Colección de Postman con las peticiones de la ficha
+│   ├── evidencias/       # Capturas, exportaciones y logs de las ejecuciones de la ficha
 │   ├── vulnerable/       # Proyecto Spring Boot independiente
 │   └── corregido/        # Proyecto Spring Boot independiente
 └── …
@@ -39,7 +40,7 @@ Cada carpeta `base/`, `*/vulnerable/` y `*/corregido/` es un proyecto Maven inde
 
 | Riesgo | Carpeta | Estado |
 |---|---|---|
-| API1:2023 Broken Object Level Authorization | `api1-bola/` | Pendiente |
+| API1:2023 Broken Object Level Authorization | [`api1-bola/`](api1-bola/README.md) | Disponible |
 | API2:2023 Broken Authentication | — | Pendiente |
 | API3:2023 Broken Object Property Level Authorization | — | Pendiente |
 | API4:2023 Unrestricted Resource Consumption | — | Pendiente |
@@ -109,12 +110,12 @@ Las contraseñas se guardan en la base de datos como hash BCrypt.
 | `POST /api/auth/login` | Inicia sesión y devuelve un JWT. Tras 5 intentos fallidos seguidos, el usuario queda bloqueado 15 minutos | Público |
 | `GET /api/productos` | Lista productos, con paginación (`?page=0&size=20&sort=precio,desc`, máximo 50 por página) | USER, ADMIN |
 | `GET /api/productos/{id}` | Consulta un producto | USER, ADMIN |
-| `POST /api/productos` | Crea un producto | ADMIN |
+| `POST /api/productos` | Crea un producto (precio máximo 10.000,00) | ADMIN |
 | `PUT /api/productos/{id}` | Modifica un producto | ADMIN |
 | `DELETE /api/productos/{id}` | Elimina un producto que no aparezca en ningún pedido | ADMIN |
 | `GET /api/pedidos` | Lista los pedidos del usuario autenticado, con paginación, del más reciente al más antiguo | USER, ADMIN |
 | `GET /api/pedidos/{id}` | Consulta un pedido | Propietario |
-| `POST /api/pedidos` | Crea un pedido para el usuario autenticado | USER, ADMIN |
+| `POST /api/pedidos` | Crea un pedido para el usuario autenticado (como máximo 5 unidades de cada producto por pedido y 3 pedidos pendientes a la vez) | USER, ADMIN |
 | `POST /api/pedidos/{id}/cancelacion` | Cancela un pedido pendiente y devuelve las unidades al stock | Propietario |
 | `GET /api/usuarios/me` | Perfil del usuario autenticado | USER, ADMIN |
 | `PUT /api/usuarios/me` | Modifica el nombre y el email del usuario autenticado | USER, ADMIN |
@@ -195,7 +196,7 @@ curl -s -X POST http://localhost:8080/api/productos \
 
 ### Probar la API con Postman
 
-La colección `postman/pedidos-base.postman_collection.json` incluye todos los endpoints de la base, con los casos correctos y los de error (37 peticiones). Para usarla:
+La colección `postman/pedidos-base.postman_collection.json` incluye todos los endpoints de la base, con los casos correctos y los de error (42 peticiones). Para usarla:
 
 1. En Postman, **Import** y selecciona el fichero.
 2. Ejecuta primero la carpeta **0. Autenticación**: guarda los tokens de ana, bruno y admin en las variables de la colección.
@@ -224,11 +225,11 @@ Los errores de validación incluyen además los campos que fallan:
 
 | Código | Cuándo se devuelve |
 |---|---|
-| 400 | Datos de entrada no válidos, JSON mal formado o parámetro con formato incorrecto |
+| 400 | Datos de entrada no válidos (incluido pedir más de 5 unidades de un producto), JSON mal formado o parámetro con formato incorrecto |
 | 401 | Sin token, con un token no válido o caducado, o credenciales incorrectas en el login |
 | 403 | Usuario autenticado sin permiso para la ruta, o ruta no prevista |
 | 404 | El recurso no existe o pertenece a otro usuario |
-| 409 | La operación no es posible en el estado actual (cancelar un pedido enviado, stock insuficiente…) o otra petición ha modificado los mismos datos a la vez |
+| 409 | La operación no es posible en el estado actual (cancelar un pedido enviado, stock insuficiente, límite de pedidos pendientes…) o otra petición ha modificado los mismos datos a la vez |
 | 415 | El cuerpo no se envía como `application/json` |
 | 429 | Demasiados intentos de login fallidos; la cabecera `Retry-After` indica cuántos segundos esperar |
 
@@ -242,7 +243,9 @@ Los errores de validación incluyen además los campos que fallan:
 - DTO de entrada y salida que limitan los campos visibles y modificables. El rol, el estado y el total nunca se reciben del cliente.
 - Validación de la entrada y paginación de todos los listados, con un tamaño máximo de página y en la base de datos (nunca en memoria).
 - Bloqueo optimista (`@Version`) en los productos, para que dos pedidos simultáneos no dejen el stock mal.
+- Límites contra el acaparamiento de stock: como máximo 5 unidades de cada producto por pedido y 3 pedidos pendientes por usuario. El segundo límite se respeta también con peticiones simultáneas.
 - Errores sin trazas ni detalles internos, en un formato JSON homogéneo.
+- Registro en el log (`WARN`) de los accesos rechazados (401, 403 y 404) y de los inicios de sesión fallidos, con el usuario y la ruta, para poder detectar intentos de acceso indebido.
 - Solo `/actuator/health` expuesto.
 - API sin estado: sin sesiones y sin CSRF, porque solo se autentica con *Bearer token*.
 

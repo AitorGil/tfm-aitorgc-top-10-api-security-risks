@@ -30,6 +30,10 @@
       "value": ""
     },
     {
+      "key": "segundoPedidoCreadoId",
+      "value": ""
+    },
+    {
       "key": "tokenFalso",
       "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhbmEiLCJyb2wiOiJBRE1JTiJ9.firma-falsa"
     }
@@ -532,6 +536,38 @@
           }
         },
         {
+          "name": "Crear producto con precio demasiado alto (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos"
+              ]
+            },
+            "description": "El precio máximo es 10.000,00. Así, el total de cualquier pedido válido cabe en la columna `total` de la base de datos.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Servidor\",\n  \"precio\": 99999999.99,\n  \"stock\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
           "name": "Modificar producto creado (200)",
           "request": {
             "method": "PUT",
@@ -616,7 +652,7 @@
     },
     {
       "name": "3. Pedidos",
-      "description": "Pedidos de ana. Datos iniciales: los pedidos 1 (PENDIENTE), 2 (ENVIADO) y 3 (CANCELADO) son de ana; el 4 y el 5, de bruno.",
+      "description": "Pedidos de ana. Datos iniciales: los pedidos 1 (PENDIENTE), 2 (ENVIADO) y 3 (CANCELADO) son de ana; el 4 y el 5, de bruno.\n\nCada pedido admite como máximo 5 unidades de cada producto, y cada usuario puede tener como máximo 3 pedidos PENDIENTE a la vez. ana empieza con uno (el 1). La carpeta crea dos más, comprueba el límite y los cancela al final, así que se puede repetir sin reiniciar.",
       "item": [
         {
           "name": "Listar mis pedidos (200)",
@@ -779,10 +815,10 @@
                 "pedidos"
               ]
             },
-            "description": "El producto 3 tiene 10 unidades.",
+            "description": "El producto 5 (Webcam HD) solo tiene 3 unidades.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"lineas\": [\n    {\n      \"productoId\": 3,\n      \"cantidad\": 11\n    }\n  ]\n}",
+              "raw": "{\n  \"lineas\": [\n    {\n      \"productoId\": 5,\n      \"cantidad\": 4\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -815,6 +851,116 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"lineas\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Crear pedido con más de 5 unidades de un producto (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/pedidos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos"
+              ]
+            },
+            "description": "Como máximo 5 unidades de cada producto por pedido. Se suman todas las líneas del mismo producto, así que repetir el producto en varias líneas no sirve para saltarse el límite (aquí, 3 + 3 = 6).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lineas\": [\n    {\n      \"productoId\": 2,\n      \"cantidad\": 3\n    },\n    {\n      \"productoId\": 2,\n      \"cantidad\": 3\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Crear segundo pedido (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/pedidos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos"
+              ]
+            },
+            "description": "ana tiene ahora 3 pedidos PENDIENTE: el 1 y los dos creados en esta carpeta. Guarda el id en `segundoPedidoCreadoId`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lineas\": [\n    {\n      \"productoId\": 4,\n      \"cantidad\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Guarda el id del recurso creado para las peticiones siguientes",
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set(\"segundoPedidoCreadoId\", pm.response.json().id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Crear pedido con 3 pendientes (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/pedidos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos"
+              ]
+            },
+            "description": "Límite de pedidos PENDIENTE por usuario: ana ya tiene 3, así que no puede crear otro hasta que cancele alguno o se envíe. Evita que un usuario acapare el stock creando pedidos sin parar.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lineas\": [\n    {\n      \"productoId\": 5,\n      \"cantidad\": 1\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -861,6 +1007,26 @@
               ]
             },
             "description": "Solo se pueden cancelar pedidos PENDIENTE."
+          }
+        },
+        {
+          "name": "Cancelar segundo pedido creado (200)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/pedidos/{{segundoPedidoCreadoId}}/cancelacion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos",
+                "{{segundoPedidoCreadoId}}",
+                "cancelacion"
+              ]
+            },
+            "description": "ana vuelve a tener un solo pedido PENDIENTE, el 1."
           }
         },
         {

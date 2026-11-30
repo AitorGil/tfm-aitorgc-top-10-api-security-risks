@@ -1,0 +1,350 @@
+{
+  "info": {
+    "name": "API1 - Broken Object Level Authorization (BOLA)",
+    "description": "Ficha de prueba del caso API1:2023. Sirve para la versión **vulnerable** y para la **corregida**: el nombre de cada petición indica el código esperado en cada una.\n\n**Uso**\n\n1. Arranca una de las dos versiones desde `api1-bola/vulnerable/` o `api1-bola/corregido/` con `docker compose up --build`.\n2. Ejecuta las carpetas en orden (o la colección entera con el *Collection Runner*).\n3. Para probar la otra versión: `docker compose down`, arranca la otra carpeta y repite. Así se parte siempre de los datos iniciales.\n\nDatos iniciales: los pedidos 1, 2 y 3 son de **ana** (usuario A); el 4 y el 5, de **bruno** (usuario B). El pedido 4 está PENDIENTE.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "tokenAna",
+      "value": ""
+    },
+    {
+      "key": "tokenBruno",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Preparación",
+      "description": "Inicio de sesión de los dos usuarios.",
+      "item": [
+        {
+          "name": "Login ana (200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "ana es el usuario A, el atacante. Guarda su token en `tokenAna`.",
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"ana\",\n  \"password\": \"ana12345\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Guarda el token para el resto de peticiones",
+                  "if (pm.response.code === 200) {",
+                  "    pm.collectionVariables.set(\"tokenAna\", pm.response.json().token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login bruno (200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "bruno es el usuario B, la víctima. Guarda su token en `tokenBruno`.",
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"bruno\",\n  \"password\": \"bruno12345\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Guarda el token para el resto de peticiones",
+                  "if (pm.response.code === 200) {",
+                  "    pm.collectionVariables.set(\"tokenBruno\", pm.response.json().token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Uso legítimo",
+      "description": "ana trabaja con sus propios pedidos. Igual en las dos versiones.",
+      "item": [
+        {
+          "name": "ana lista sus pedidos (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Devuelve solo los pedidos 1, 2 y 3. El listado filtra por el usuario del token en las dos versiones: el fallo no está aquí, sino en el acceso a un pedido concreto por su id.",
+            "url": {
+              "raw": "{{baseUrl}}/api/pedidos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAna}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ana consulta su pedido 1 (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Acceso legítimo a un pedido propio.",
+            "url": {
+              "raw": "{{baseUrl}}/api/pedidos/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos",
+                "1"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAna}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Ataque",
+      "description": "ana cambia el id de la URL para acceder a los pedidos de bruno.",
+      "item": [
+        {
+          "name": "ana consulta el pedido 4 de bruno (vulnerable: 200 · corregido: 404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "**Vulnerable**: 200 con el pedido completo de bruno (fecha, estado, total y líneas).\n\n**Corregido**: 404 «Pedido no encontrado», la misma respuesta que para un pedido inexistente.",
+            "url": {
+              "raw": "{{baseUrl}}/api/pedidos/4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos",
+                "4"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAna}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ana consulta el pedido 5 de bruno (vulnerable: 200 · corregido: 404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Como los id son consecutivos, basta con ir probando números para recorrer los pedidos de todos los usuarios.",
+            "url": {
+              "raw": "{{baseUrl}}/api/pedidos/5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos",
+                "5"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAna}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ana consulta un pedido inexistente (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "**Vulnerable**: la diferencia entre 200 (pedido 4) y 404 (pedido 999) permite saber qué pedidos existen.\n\n**Corregido**: el pedido 4 y el 999 dan la misma respuesta, así que no se puede distinguir un pedido ajeno de uno inexistente.",
+            "url": {
+              "raw": "{{baseUrl}}/api/pedidos/999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos",
+                "999"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAna}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ana cancela el pedido 4 de bruno (vulnerable: 200 · corregido: 404)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "description": "El fallo no solo permite leer: también permite **modificar** pedidos ajenos.\n\n**Vulnerable**: 200 y el pedido de bruno queda CANCELADO.\n\n**Corregido**: 404 y el pedido no cambia.",
+            "url": {
+              "raw": "{{baseUrl}}/api/pedidos/4/cancelacion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos",
+                "4",
+                "cancelacion"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAna}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Comprobación del impacto",
+      "description": "bruno revisa su pedido después del ataque.",
+      "item": [
+        {
+          "name": "bruno consulta su pedido 4 (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "**Vulnerable**: `\"estado\": \"CANCELADO\"`. ana ha cancelado el pedido de bruno sin que él haya hecho nada.\n\n**Corregido**: `\"estado\": \"PENDIENTE\"`. El pedido sigue intacto.",
+            "url": {
+              "raw": "{{baseUrl}}/api/pedidos/4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos",
+                "4"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenBruno}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

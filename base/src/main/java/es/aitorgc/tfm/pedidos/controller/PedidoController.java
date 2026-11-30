@@ -22,8 +22,8 @@ import jakarta.validation.Valid;
 /**
  * Pedidos del usuario autenticado.
  *
- * <p>El usuario se obtiene siempre del JWT ({@code jwt.getSubject()}), nunca de la URL ni del cuerpo.
- * El servicio usa ese nombre de usuario para comprobar que el pedido le pertenece.
+ * <p>El usuario se obtiene siempre del JWT ({@code jwt.getSubject()}), nunca de la URL ni del cuerpo,
+ * y se pasa al servicio junto con el id del pedido.
  */
 @RestController
 @RequestMapping("/api/pedidos")
@@ -41,7 +41,7 @@ public class PedidoController {
         return PaginaResponse.desde(pedidoService.listarMisPedidos(jwt.getSubject(), pageable));
     }
 
-    /** Si el pedido no existe o es de otro usuario, 404. */
+    /** Consulta un pedido por id. Si no se encuentra, 404. */
     @GetMapping("/{id}")
     public PedidoResponse obtener(@PathVariable Long id, @AuthenticationPrincipal Jwt jwt) {
         return pedidoService.obtener(id, jwt.getSubject());
@@ -55,7 +55,7 @@ public class PedidoController {
         return ResponseEntity.created(URI.create("/api/pedidos/" + creado.id())).body(creado);
     }
 
-    /** Cancela un pedido pendiente del usuario. Si ya está enviado o cancelado, 409. */
+    /** Cancela un pedido pendiente. Si ya está enviado o cancelado, 409. */
     @PostMapping("/{id}/cancelacion")
     public PedidoResponse cancelar(@PathVariable Long id, @AuthenticationPrincipal Jwt jwt) {
         return pedidoService.cancelar(id, jwt.getSubject());

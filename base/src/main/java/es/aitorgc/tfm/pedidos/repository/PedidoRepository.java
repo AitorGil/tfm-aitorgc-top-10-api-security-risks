@@ -7,6 +7,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import es.aitorgc.tfm.pedidos.domain.EstadoPedido;
 import es.aitorgc.tfm.pedidos.domain.Pedido;
 
 /** Las consultas de pedidos filtran siempre por el propietario. */
@@ -29,4 +30,7 @@ public interface PedidoRepository extends JpaRepository<Pedido, Long> {
      * Las líneas se cargan después, por lotes ({@code hibernate.default_batch_fetch_size}).
      */
     Page<Pedido> findByUsuarioUsername(String username, Pageable pageable);
+
+    /** Número de pedidos de un usuario en un estado concreto. */
+    long countByUsuarioUsernameAndEstado(String username, EstadoPedido estado);
 }

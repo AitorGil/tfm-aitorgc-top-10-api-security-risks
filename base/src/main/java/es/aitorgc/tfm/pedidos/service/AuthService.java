@@ -3,6 +3,8 @@ package es.aitorgc.tfm.pedidos.service;
 import java.time.Duration;
 import java.time.Instant;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -25,6 +27,8 @@ import es.aitorgc.tfm.pedidos.exception.LoginBloqueadoException;
 @Service
 public class AuthService {
 
+    private static final Logger log = LoggerFactory.getLogger(AuthService.class);
+
     private final AuthenticationManager authenticationManager;
     private final JwtEncoder jwtEncoder;
     private final JwtProperties jwtProperties;
@@ -46,6 +50,8 @@ public class AuthService {
     public LoginResponse login(LoginRequest request) {
         Duration bloqueoRestante = limitadorIntentos.tiempoBloqueoRestante(request.username());
         if (!bloqueoRestante.isZero()) {
+            log.warn("Inicio de sesión bloqueado por demasiados intentos fallidos: usuario={}",
+                    paraLog(request.username()));
             throw new LoginBloqueadoException(bloqueoRestante);
         }
 
@@ -54,6 +60,7 @@ public class AuthService {
             autenticacion = authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(request.username(), request.password()));
         } catch (BadCredentialsException ex) {
+            log.warn("Inicio de sesión fallido: usuario={}", paraLog(request.username()));
             limitadorIntentos.registrarFallo(request.username());
             throw ex;
         }
@@ -81,5 +88,10 @@ public class AuthService {
         JwsHeader cabecera = JwsHeader.with(MacAlgorithm.HS256).build();
 
         return jwtEncoder.encode(JwtEncoderParameters.from(cabecera, claims)).getTokenValue();
+    }
+
+    /** Quita los saltos de línea del nombre de usuario recibido, para que no se puedan inyectar líneas en el log. */
+    private static String paraLog(String valor) {
+        return valor == null ? null : valor.replaceAll("[\\r\\n]", "_");
     }
 }

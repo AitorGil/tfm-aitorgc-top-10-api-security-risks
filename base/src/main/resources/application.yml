@@ -57,6 +57,11 @@ app:
     # La clave se lee de una variable de entorno; sin ella la aplicación no arranca
     secreto: ${JWT_SECRETO}
     caducidad: 30m
+  # Límites de los pedidos (clase PedidoProperties): pedidos pendientes por usuario
+  # y unidades de un mismo producto por pedido
+  pedidos:
+    max-pendientes: 3
+    max-unidades-por-producto: 5
   # Límite de intentos de login fallidos (clase LoginProperties)
   login:
     max-intentos: 5
