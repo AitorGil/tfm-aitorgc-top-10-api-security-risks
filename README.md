@@ -41,7 +41,7 @@ Cada carpeta `base/`, `*/vulnerable/` y `*/corregido/` es un proyecto Maven inde
 | Riesgo | Carpeta | Estado |
 |---|---|---|
 | API1:2023 Broken Object Level Authorization | [`api1-bola/`](api1-bola/README.md) | Disponible |
-| API2:2023 Broken Authentication | — | Pendiente |
+| API2:2023 Broken Authentication | [`api2-autenticacion-rota/`](api2-autenticacion-rota/README.md) | Disponible |
 | API3:2023 Broken Object Property Level Authorization | — | Pendiente |
 | API4:2023 Unrestricted Resource Consumption | — | Pendiente |
 | API5:2023 Broken Function Level Authorization | — | Pendiente |
