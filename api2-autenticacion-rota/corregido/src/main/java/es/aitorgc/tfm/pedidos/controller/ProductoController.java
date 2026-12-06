@@ -38,8 +38,10 @@ public class ProductoController {
      * Lista paginada: {@code ?page=0&size=20&sort=precio,desc}.
      * Si el cliente pide más de 50 elementos por página, se aplican 50.
      */
+    // @PageableDefault tiene su propio tamaño por defecto (10), que tiene prioridad sobre
+    // spring.data.web.pageable.default-page-size; por eso se repite aquí el 20.
     @GetMapping
-    public PaginaResponse<ProductoResponse> listar(@PageableDefault(sort = "id") Pageable pageable) {
+    public PaginaResponse<ProductoResponse> listar(@PageableDefault(size = 20, sort = "id") Pageable pageable) {
         return PaginaResponse.desde(productoService.listar(pageable));
     }
 

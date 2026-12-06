@@ -1,0 +1,63 @@
+size=50: 200, 7135 bytes, 0.024176 s
+size=1000000: 200, 7135 bytes, 0.022369 s
+[1] 44614
+[2] 44615
+[3] 44616
+[4] 44617
+[5] 44618
+[6] 44619
+[7] 44620
+[8] 44621
+[9] 44622
+[10] 44623
+[11] 44624
+[12] 44625
+[13] 44626
+[14] 44627
+[15] 44628
+[16] 44629
+[17] 44630
+[18] 44631
+[19] 44632
+[20] 44633
+ana 3: 200, 0.046793 s
+ana 4: 200, 0.049800 s
+ana 1: 200, 0.055147 s
+ana 2: 200, 0.054479 s
+ana 7: 200, 0.054077 s
+ana 5: 200, 0.054507 s
+ana 6: 200, 0.059075 s
+ana 8: 200, 0.066791 s
+ana 17: 200, 0.063638 s
+ana 9: 200, 0.081491 s
+ana 11: 200, 0.073640 s
+ana 15: 200, 0.074117 s
+ana 19: 200, 0.077594 s
+ana 13: 200, 0.077823 s
+ana 16: 200, 0.081669 s
+ana 10: 200, 0.091592 s
+ana 12: 200, 0.084897 s
+ana 14: 200, 0.097253 s
+ana 18: 200, 0.102604 s
+ana 20: 200, 0.099233 s
+[1]   Hecho                      curl -s -o /dev/null -w "ana $i: %{http_code}, %{time_total} s\n" "http://localhost:8080/api/productos?size=1000000" -H "Authorization: Bearer $TOKEN_ANA"
+[2]   Hecho                      curl -s -o /dev/null -w "ana $i: %{http_code}, %{time_total} s\n" "http://localhost:8080/api/productos?size=1000000" -H "Authorization: Bearer $TOKEN_ANA"
+[3]   Hecho                      curl -s -o /dev/null -w "ana $i: %{http_code}, %{time_total} s\n" "http://localhost:8080/api/productos?size=1000000" -H "Authorization: Bearer $TOKEN_ANA"
+[4]   Hecho                      curl -s -o /dev/null -w "ana $i: %{http_code}, %{time_total} s\n" "http://localhost:8080/api/productos?size=1000000" -H "Authorization: Bearer $TOKEN_ANA"
+[5]   Hecho                      curl -s -o /dev/null -w "ana $i: %{http_code}, %{time_total} s\n" "http://localhost:8080/api/productos?size=1000000" -H "Authorization: Bearer $TOKEN_ANA"
+[6]   Hecho                      curl -s -o /dev/null -w "ana $i: %{http_code}, %{time_total} s\n" "http://localhost:8080/api/productos?size=1000000" -H "Authorization: Bearer $TOKEN_ANA"
+[7]   Hecho                      curl -s -o /dev/null -w "ana $i: %{http_code}, %{time_total} s\n" "http://localhost:8080/api/productos?size=1000000" -H "Authorization: Bearer $TOKEN_ANA"
+[8]   Hecho                      curl -s -o /dev/null -w "ana $i: %{http_code}, %{time_total} s\n" "http://localhost:8080/api/productos?size=1000000" -H "Authorization: Bearer $TOKEN_ANA"
+[9]   Hecho                      curl -s -o /dev/null -w "ana $i: %{http_code}, %{time_total} s\n" "http://localhost:8080/api/productos?size=1000000" -H "Authorization: Bearer $TOKEN_ANA"
+[10]   Hecho                      curl -s -o /dev/null -w "ana $i: %{http_code}, %{time_total} s\n" "http://localhost:8080/api/productos?size=1000000" -H "Authorization: Bearer $TOKEN_ANA"
+[11]   Hecho                      curl -s -o /dev/null -w "ana $i: %{http_code}, %{time_total} s\n" "http://localhost:8080/api/productos?size=1000000" -H "Authorization: Bearer $TOKEN_ANA"
+[12]   Hecho                      curl -s -o /dev/null -w "ana $i: %{http_code}, %{time_total} s\n" "http://localhost:8080/api/productos?size=1000000" -H "Authorization: Bearer $TOKEN_ANA"
+[13]   Hecho                      curl -s -o /dev/null -w "ana $i: %{http_code}, %{time_total} s\n" "http://localhost:8080/api/productos?size=1000000" -H "Authorization: Bearer $TOKEN_ANA"
+[14]   Hecho                      curl -s -o /dev/null -w "ana $i: %{http_code}, %{time_total} s\n" "http://localhost:8080/api/productos?size=1000000" -H "Authorization: Bearer $TOKEN_ANA"
+[15]   Hecho                      curl -s -o /dev/null -w "ana $i: %{http_code}, %{time_total} s\n" "http://localhost:8080/api/productos?size=1000000" -H "Authorization: Bearer $TOKEN_ANA"
+[16]   Hecho                      curl -s -o /dev/null -w "ana $i: %{http_code}, %{time_total} s\n" "http://localhost:8080/api/productos?size=1000000" -H "Authorization: Bearer $TOKEN_ANA"
+[17]   Hecho                      curl -s -o /dev/null -w "ana $i: %{http_code}, %{time_total} s\n" "http://localhost:8080/api/productos?size=1000000" -H "Authorization: Bearer $TOKEN_ANA"
+[18]   Hecho                      curl -s -o /dev/null -w "ana $i: %{http_code}, %{time_total} s\n" "http://localhost:8080/api/productos?size=1000000" -H "Authorization: Bearer $TOKEN_ANA"
+[19]-  Hecho                      curl -s -o /dev/null -w "ana $i: %{http_code}, %{time_total} s\n" "http://localhost:8080/api/productos?size=1000000" -H "Authorization: Bearer $TOKEN_ANA"
+[20]+  Hecho                      curl -s -o /dev/null -w "ana $i: %{http_code}, %{time_total} s\n" "http://localhost:8080/api/productos?size=1000000" -H "Authorization: Bearer $TOKEN_ANA"
+bruno: 200, 0.009345 s

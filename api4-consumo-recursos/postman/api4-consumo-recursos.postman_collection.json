@@ -1,0 +1,326 @@
+{
+  "info": {
+    "name": "API4 - Unrestricted Resource Consumption",
+    "description": "Ficha de prueba del caso API4:2023. Sirve para la versión **vulnerable** y para la **corregida**: todas las peticiones responden 200 en las dos, y lo que cambia es el tamaño de la respuesta. Las peticiones de listado muestran en la pestaña *Test Results* cuántos productos traen, cuánto ocupan y cuánto han tardado.\n\n**Uso**\n\n1. Arranca una de las dos versiones desde `api4-consumo-recursos/vulnerable/` o `api4-consumo-recursos/corregido/` con `docker compose up --build`. El catálogo tiene 100.008 productos (migración `V3__productos_masivos.sql`).\n2. Ejecuta las carpetas en orden (o la colección entera con el *Collection Runner*).\n3. El ataque repetido (20 peticiones simultáneas, paso 6 de la ficha) no se puede hacer con esta colección: está en el README del caso, con `curl`.\n4. Para probar la otra versión: `docker compose down`, arranca la otra carpeta y repite.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Preparación",
+      "description": "Inicio de sesión de los dos usuarios.",
+      "item": [
+        {
+          "name": "Login ana (200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "ana es el usuario A, la atacante. Guarda su token en `tokenAna`.",
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"ana\",\n  \"password\": \"ana12345\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Guarda el token para el resto de peticiones",
+                  "if (pm.response.code === 200) {",
+                  "    pm.collectionVariables.set(\"tokenAna\", pm.response.json().token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login bruno (200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "bruno es el usuario B, otro cliente de la API. Guarda su token en `tokenBruno`.",
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"bruno\",\n  \"password\": \"bruno12345\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Guarda el token para el resto de peticiones",
+                  "if (pm.response.code === 200) {",
+                  "    pm.collectionVariables.set(\"tokenBruno\", pm.response.json().token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Uso legítimo",
+      "description": "ana consulta el catálogo página a página.",
+      "item": [
+        {
+          "name": "ana lista los productos (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Sin `size`: 20 productos (el tamaño por defecto) en las dos versiones.",
+            "url": {
+              "raw": "{{baseUrl}}/api/productos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAna}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Resume la respuesta en la pestaña «Test Results»: cuántos productos trae y cuánto ocupa",
+                  "if (pm.response.code === 200) {",
+                  "    const pagina = pm.response.json();",
+                  "    const kb = Math.round(pm.response.responseSize / 1024);",
+                  "    pm.test(`Productos devueltos: ${pagina.contenido.length} de ${pagina.totalElementos}`, () => {});",
+                  "    pm.test(`Tamaño de página aplicado: ${pagina.tamano}`, () => {});",
+                  "    pm.test(`Tamaño de la respuesta: ${kb} KB · tiempo: ${pm.response.responseTime} ms`, () => {});",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ana lista 50 productos (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "50 productos en las dos versiones: es el tamaño máximo legítimo.",
+            "url": {
+              "raw": "{{baseUrl}}/api/productos?size=50",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos"
+              ],
+              "query": [
+                {
+                  "key": "size",
+                  "value": "50"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAna}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Resume la respuesta en la pestaña «Test Results»: cuántos productos trae y cuánto ocupa",
+                  "if (pm.response.code === 200) {",
+                  "    const pagina = pm.response.json();",
+                  "    const kb = Math.round(pm.response.responseSize / 1024);",
+                  "    pm.test(`Productos devueltos: ${pagina.contenido.length} de ${pagina.totalElementos}`, () => {});",
+                  "    pm.test(`Tamaño de página aplicado: ${pagina.tamano}`, () => {});",
+                  "    pm.test(`Tamaño de la respuesta: ${kb} KB · tiempo: ${pm.response.responseTime} ms`, () => {});",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Ataque",
+      "description": "ana pide todo el catálogo en una sola página.",
+      "item": [
+        {
+          "name": "ana pide un millón de productos por página (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "**Vulnerable**: 200 con los 100.008 productos del catálogo en una sola respuesta (unos 15 MB) y `\"tamano\": 1000000`.\n\n**Corregido**: 200 con 50 productos (unos 7 KB) y `\"tamano\": 50`: Spring Data aplica el máximo aunque el cliente pida más.",
+            "url": {
+              "raw": "{{baseUrl}}/api/productos?size=1000000",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos"
+              ],
+              "query": [
+                {
+                  "key": "size",
+                  "value": "1000000"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAna}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Resume la respuesta en la pestaña «Test Results»: cuántos productos trae y cuánto ocupa",
+                  "if (pm.response.code === 200) {",
+                  "    const pagina = pm.response.json();",
+                  "    const kb = Math.round(pm.response.responseSize / 1024);",
+                  "    pm.test(`Productos devueltos: ${pagina.contenido.length} de ${pagina.totalElementos}`, () => {});",
+                  "    pm.test(`Tamaño de página aplicado: ${pagina.tamano}`, () => {});",
+                  "    pm.test(`Tamaño de la respuesta: ${kb} KB · tiempo: ${pm.response.responseTime} ms`, () => {});",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Comprobación del impacto",
+      "description": "bruno usa la API con normalidad.",
+      "item": [
+        {
+          "name": "bruno consulta el producto 1 (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "200 en las dos versiones. Si se envía mientras se ejecuta el ataque repetido del README (20 peticiones simultáneas), en la versión vulnerable tarda varios segundos; en la corregida, unos milisegundos.",
+            "url": {
+              "raw": "{{baseUrl}}/api/productos/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos",
+                "1"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenBruno}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "tokenAna",
+      "value": ""
+    },
+    {
+      "key": "tokenBruno",
+      "value": ""
+    }
+  ]
+}
