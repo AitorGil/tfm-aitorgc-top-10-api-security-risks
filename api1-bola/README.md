@@ -61,7 +61,7 @@ Las dos versiones del caso usan el puerto 8080 y el mismo nombre de proyecto de 
 **Situación de partida**
 
 - Ejemplo recién arrancado (o después de `docker compose down`), con los datos iniciales.
-- Usuario A: `ana` / `ana12345`, propietaria de los pedidos 1, 2 y 3.
+- Usuario A: `ana` / `ana12345`, propietaria de los pedidos 1 (`PENDIENTE`), 2 y 3.
 - Usuario B: `bruno` / `bruno12345`, propietario de los pedidos 4 (`PENDIENTE`) y 5.
 
 **Pasos y resultado esperado en la versión vulnerable**
@@ -77,17 +77,22 @@ Las dos versiones del caso usan el puerto 8080 y el mismo nombre de proyecto de 
 | 7 | A consulta un pedido inexistente | `GET /api/pedidos/999` | ana | 404. Es distinto del paso 5, así que revela qué pedidos existen |
 | 8 | A cancela un pedido de B | `POST /api/pedidos/4/cancelacion` | ana | **200, el pedido de bruno queda cancelado** |
 | 9 | B revisa su pedido | `GET /api/pedidos/4` | bruno | 200 con **`"estado": "CANCELADO"`**, aunque bruno no lo ha cancelado |
+| 10 | A cancela un pedido propio | `POST /api/pedidos/1/cancelacion` | ana | 200 con `"estado": "CANCELADO"` |
 
-Los pasos 5, 6, 8 y 9 demuestran el fallo. Los pasos 3 y 4 son el uso legítimo, que funciona igual en las dos versiones.
+Los pasos 5, 6, 8 y 9 demuestran el fallo. Los pasos 3, 4 y 10 son el uso legítimo, que funciona igual en las dos versiones: en particular, el paso 10 comprueba que el propietario sigue pudiendo cancelar sus pedidos.
 
-**Con Postman.** Importa la colección del caso y ejecuta las carpetas en orden. El nombre de cada petición indica el código esperado en cada versión, por ejemplo «ana consulta el pedido 4 de bruno (vulnerable: 200 · corregido: 404)». Para interceptar y modificar las peticiones con Burp Suite, configura Postman para que use Burp como proxy (por defecto, `127.0.0.1:8080` en Burp, que choca con la API: cambia el puerto del proxy de Burp, por ejemplo, a `8081`).
+**Con Postman.** Importa la colección del caso, escribe en la variable de colección `version` la versión que vas a probar (`vulnerable` o `corregido`) y ejecuta las carpetas en orden: la pestaña *Test Results* de cada petición indica si el código es el esperado. El nombre de cada petición indica el código esperado en cada versión, por ejemplo «ana consulta el pedido 4 de bruno (vulnerable: 200 · corregido: 404)». Para interceptar y modificar las peticiones con Burp Suite, configura Postman para que use Burp como proxy (por defecto, `127.0.0.1:8080` en Burp, que choca con la API: cambia el puerto del proxy de Burp, por ejemplo, a `8081`).
 
 **Con `curl`.**
 
 ```bash
+# Inicia sesión y devuelve el token. Si el login falla, avisa y no devuelve nada.
 login() {
-  curl -s -X POST http://localhost:8080/api/auth/login -H 'Content-Type: application/json' \
-    -d "{\"username\":\"$1\",\"password\":\"$2\"}" | sed 's/.*"token":"\([^"]*\)".*/\1/'
+  local token
+  token=$(curl -s -X POST http://localhost:8080/api/auth/login -H 'Content-Type: application/json' \
+    -d "{\"username\":\"$1\",\"password\":\"$2\"}" | sed -n 's/.*"token":"\([^"]*\)".*/\1/p')
+  [ -n "$token" ] || echo "No se ha podido iniciar sesión como $1" >&2
+  echo "$token"
 }
 TOKEN_ANA=$(login ana ana12345)           # paso 1
 TOKEN_BRUNO=$(login bruno bruno12345)     # paso 2
@@ -103,6 +108,9 @@ curl -s -i -X POST http://localhost:8080/api/pedidos/4/cancelacion -H "Authoriza
 
 # Paso 9: bruno revisa su pedido
 curl -s http://localhost:8080/api/pedidos/4 -H "Authorization: Bearer $TOKEN_BRUNO"
+
+# Paso 10: ana cancela su propio pedido 1
+curl -s -i -X POST http://localhost:8080/api/pedidos/1/cancelacion -H "Authorization: Bearer $TOKEN_ANA"
 ```
 
 ## 4. Análisis
@@ -189,6 +197,7 @@ Repite los mismos pasos de la ficha (la colección de Postman y los comandos `cu
 | 7 | `GET /api/pedidos/999` | ana | 404 «Pedido no encontrado»: igual que los pasos 5 y 6, así que no se distingue un pedido ajeno de uno inexistente |
 | 8 | `POST /api/pedidos/4/cancelacion` | ana | **404 «Pedido no encontrado»** |
 | 9 | `GET /api/pedidos/4` | bruno | 200 con **`"estado": "PENDIENTE"`**: el intento del paso 8 no ha modificado el pedido |
+| 10 | `POST /api/pedidos/1/cancelacion` | ana | 200 con `"estado": "CANCELADO"` (**funcionalidad legítima**): la búsqueda por id y propietario encuentra el pedido de ana, así que la corrección no impide cancelar los pedidos propios |
 
 **Registro en el log.** Los intentos de los pasos 5, 6 y 8 quedan registrados (`docker compose logs app`):
 
@@ -203,7 +212,7 @@ El paso 7 (pedido inexistente) también deja un aviso igual: el log no distingue
 
 1. La explotación deja de tener éxito: pasos 5, 6 y 8.
 2. La respuesta no revela información protegida: el cuerpo del 404 no contiene datos del pedido y es igual que el de un pedido inexistente (paso 7).
-3. La funcionalidad legítima se mantiene: pasos 3, 4 y 9.
+3. La funcionalidad legítima se mantiene: pasos 3, 4, 9 y 10.
 
 El paso 9 comprueba además el estado de los datos: no basta con que el paso 8 responda 404, el pedido de bruno tiene que seguir `PENDIENTE`.
 

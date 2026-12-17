@@ -1,0 +1,363 @@
+{
+	"id": "899cf5f1-e7b1-4c97-b1de-73df27a7dd8c",
+	"name": "API2 - Broken Authentication",
+	"timestamp": "2026-12-17T06:53:22.842Z",
+	"collection_id": "oculto-e1ff3071-239c-427c-98fe-5438193e942b",
+	"folder_id": 0,
+	"environment_id": "0",
+	"totalPass": 11,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2026-12-17T06:53:19.995Z",
+	"totalFail": 0,
+	"results": [
+		{
+			"id": "75861c33-d6e4-4756-9c11-b71d9aba792e",
+			"name": "Login ana (200)",
+			"url": "http://localhost:8080/api/auth/login",
+			"time": 1143,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1143
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "1b2552eb-c8b1-4f2e-9a6b-4ac5929d2371",
+			"name": "Login bruno (200)",
+			"url": "http://localhost:8080/api/auth/login",
+			"time": 120,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				120
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "93216455-e281-4cb5-b5d0-6606c31a25c9",
+			"name": "ana consulta su perfil (200)",
+			"url": "http://localhost:8080/api/usuarios/me",
+			"time": 76,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				76
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "ea2838ad-91cf-4475-82b0-45df5b3c817d",
+			"name": "ana intenta listar los usuarios con su token (403)",
+			"url": "http://localhost:8080/api/admin/usuarios",
+			"time": 37,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Código esperado: 403": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 403": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				37
+			],
+			"allTests": [
+				{
+					"Código esperado: 403": true
+				}
+			]
+		},
+		{
+			"id": "890ad2ae-2693-43f5-8a71-af3d8bbd46f8",
+			"name": "ana se da el rol ADMIN en el token (vulnerable: 200 · corregido: 401)",
+			"url": "http://localhost:8080/api/admin/usuarios",
+			"time": 18,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Código esperado en la versión corregido: 401": true
+			},
+			"testPassFailCounts": {
+				"Código esperado en la versión corregido: 401": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				18
+			],
+			"allTests": [
+				{
+					"Código esperado en la versión corregido: 401": true
+				}
+			]
+		},
+		{
+			"id": "2b50390f-b529-4f09-9bed-e9f01ff6bfc5",
+			"name": "ana se hace pasar por bruno: perfil (vulnerable: 200 · corregido: 401)",
+			"url": "http://localhost:8080/api/usuarios/me",
+			"time": 11,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Código esperado en la versión corregido: 401": true
+			},
+			"testPassFailCounts": {
+				"Código esperado en la versión corregido: 401": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				11
+			],
+			"allTests": [
+				{
+					"Código esperado en la versión corregido: 401": true
+				}
+			]
+		},
+		{
+			"id": "8c30f505-f89f-4872-82f2-8406e812b37e",
+			"name": "ana se hace pasar por bruno: pedido 4 (vulnerable: 200 · corregido: 401)",
+			"url": "http://localhost:8080/api/pedidos/4",
+			"time": 13,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Código esperado en la versión corregido: 401": true
+			},
+			"testPassFailCounts": {
+				"Código esperado en la versión corregido: 401": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				13
+			],
+			"allTests": [
+				{
+					"Código esperado en la versión corregido: 401": true
+				}
+			]
+		},
+		{
+			"id": "ff7570f0-88da-46bd-a7a0-a282248d09c2",
+			"name": "ana se hace pasar por bruno: cancela el pedido 4 (vulnerable: 200 · corregido: 401)",
+			"url": "http://localhost:8080/api/pedidos/4/cancelacion",
+			"time": 11,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Código esperado en la versión corregido: 401": true
+			},
+			"testPassFailCounts": {
+				"Código esperado en la versión corregido: 401": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				11
+			],
+			"allTests": [
+				{
+					"Código esperado en la versión corregido: 401": true
+				}
+			]
+		},
+		{
+			"id": "1b4b0ea0-3280-48aa-bdc3-6285c18f170e",
+			"name": "ana usa un token caducado (vulnerable: 200 · corregido: 401)",
+			"url": "http://localhost:8080/api/pedidos",
+			"time": 10,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Código esperado en la versión corregido: 401": true
+			},
+			"testPassFailCounts": {
+				"Código esperado en la versión corregido: 401": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				10
+			],
+			"allTests": [
+				{
+					"Código esperado en la versión corregido: 401": true
+				}
+			]
+		},
+		{
+			"id": "c7371914-e628-4262-8527-e2386b45d812",
+			"name": "ana usa un token sin firma, alg none (vulnerable: 200 · corregido: 401)",
+			"url": "http://localhost:8080/api/admin/usuarios",
+			"time": 12,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Código esperado en la versión corregido: 401": true
+			},
+			"testPassFailCounts": {
+				"Código esperado en la versión corregido: 401": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				12
+			],
+			"allTests": [
+				{
+					"Código esperado en la versión corregido: 401": true
+				}
+			]
+		},
+		{
+			"id": "5322c31a-07ef-4164-be4b-0f9a4b052c3f",
+			"name": "bruno consulta su pedido 4 (200)",
+			"url": "http://localhost:8080/api/pedidos/4",
+			"time": 121,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				121
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 1572,
+	"collection": {
+		"requests": [
+			{
+				"id": "75861c33-d6e4-4756-9c11-b71d9aba792e",
+				"method": "POST"
+			},
+			{
+				"id": "1b2552eb-c8b1-4f2e-9a6b-4ac5929d2371",
+				"method": "POST"
+			},
+			{
+				"id": "93216455-e281-4cb5-b5d0-6606c31a25c9",
+				"method": "GET"
+			},
+			{
+				"id": "ea2838ad-91cf-4475-82b0-45df5b3c817d",
+				"method": "GET"
+			},
+			{
+				"id": "890ad2ae-2693-43f5-8a71-af3d8bbd46f8",
+				"method": "GET"
+			},
+			{
+				"id": "2b50390f-b529-4f09-9bed-e9f01ff6bfc5",
+				"method": "GET"
+			},
+			{
+				"id": "8c30f505-f89f-4872-82f2-8406e812b37e",
+				"method": "GET"
+			},
+			{
+				"id": "ff7570f0-88da-46bd-a7a0-a282248d09c2",
+				"method": "POST"
+			},
+			{
+				"id": "1b4b0ea0-3280-48aa-bdc3-6285c18f170e",
+				"method": "GET"
+			},
+			{
+				"id": "c7371914-e628-4262-8527-e2386b45d812",
+				"method": "GET"
+			},
+			{
+				"id": "5322c31a-07ef-4164-be4b-0f9a4b052c3f",
+				"method": "GET"
+			}
+		]
+	}
+}

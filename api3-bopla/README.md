@@ -96,7 +96,7 @@ Los pasos 4 y 5 demuestran el fallo (exposición del hash y asignación masiva),
 
 El paso 6 es necesario porque el rol viaja en el token: el token del paso 1 sigue diciendo USER hasta que caduca. Al volver a iniciar sesión, el login lee el rol de la base de datos, que ya es ADMIN.
 
-**Con Postman.** Importa la colección del caso y ejecuta las carpetas en orden. En los pasos 4, 5 y 8 el código es 200 en las dos versiones: lo que cambia es el cuerpo de la respuesta, que se describe en cada petición. El paso 7 indica el código de cada versión, «(vulnerable: 200 · corregido: 403)». Con Burp Suite, basta con interceptar la petición del paso 4 y añadir `"rol": "ADMIN"` al JSON antes de enviarla (cambia el puerto del proxy de Burp, por ejemplo, a `8081`, para que no choque con la API).
+**Con Postman.** Importa la colección del caso, escribe en la variable de colección `version` la versión que vas a probar (`vulnerable` o `corregido`) y ejecuta las carpetas en orden: la pestaña *Test Results* de cada petición indica si el código es el esperado. En los pasos 4, 5 y 8 el código es 200 en las dos versiones: lo que cambia es el cuerpo de la respuesta, que se describe en cada petición. El paso 7 indica el código de cada versión, «(vulnerable: 200 · corregido: 403)». Con Burp Suite, basta con interceptar la petición del paso 4 y añadir `"rol": "ADMIN"` al JSON antes de enviarla (cambia el puerto del proxy de Burp, por ejemplo, a `8081`, para que no choque con la API).
 
 **Con `curl`.**
 

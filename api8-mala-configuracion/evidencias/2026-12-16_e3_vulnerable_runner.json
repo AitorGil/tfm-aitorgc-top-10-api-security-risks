@@ -1,0 +1,301 @@
+{
+	"id": "ec40ece2-dc31-42eb-95d2-19810129a4c2",
+	"name": "API8 - Security Misconfiguration",
+	"timestamp": "2026-12-16T15:49:10.102Z",
+	"collection_id": "oculto-e1931994-068d-4d8e-a41c-194d260b9043",
+	"folder_id": 0,
+	"environment_id": "0",
+	"totalPass": 9,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2026-12-16T15:49:06.407Z",
+	"totalFail": 0,
+	"results": [
+		{
+			"id": "ab8ed0f3-6df6-45c4-af3c-8f0682ac2947",
+			"name": "Login ana (200)",
+			"url": "http://localhost:8080/api/auth/login",
+			"time": 802,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				802
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "59744e1e-e4aa-400e-ad7d-fdb7badf7193",
+			"name": "Anónimo consulta el estado (200)",
+			"url": "http://localhost:8080/actuator/health",
+			"time": 50,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				50
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "e6a6031b-5f42-408f-bdbf-e29385cb8ea9",
+			"name": "Anónimo lista los endpoints de Actuator (vulnerable: 200 · corregido: 401)",
+			"url": "http://localhost:8080/actuator",
+			"time": 13,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado en la versión vulnerable: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado en la versión vulnerable: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				13
+			],
+			"allTests": [
+				{
+					"Código esperado en la versión vulnerable: 200": true
+				}
+			]
+		},
+		{
+			"id": "8c7498ae-5d7a-4fce-aa36-b3ee1b9ec4ae",
+			"name": "Anónimo lee la clave de los JWT (vulnerable: 200 · corregido: 401)",
+			"url": "http://localhost:8080/actuator/env/JWT_SECRETO",
+			"time": 19,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado en la versión vulnerable: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado en la versión vulnerable: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				19
+			],
+			"allTests": [
+				{
+					"Código esperado en la versión vulnerable: 200": true
+				}
+			]
+		},
+		{
+			"id": "c35ab007-117d-4ebd-80f6-ecde8fb9c74c",
+			"name": "Anónimo firma un token de admin y lista los usuarios (vulnerable: 200 · corregido: 401)",
+			"url": "http://localhost:8080/api/admin/usuarios",
+			"time": 64,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado en la versión vulnerable: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado en la versión vulnerable: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				64
+			],
+			"allTests": [
+				{
+					"Código esperado en la versión vulnerable: 200": true
+				}
+			]
+		},
+		{
+			"id": "b97a160e-6b6e-4976-9c7e-ff2082bd78a8",
+			"name": "Anónimo descarga el volcado de memoria (vulnerable: 200 · corregido: 401)",
+			"url": "http://localhost:8080/actuator/heapdump",
+			"time": 484,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado en la versión vulnerable: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado en la versión vulnerable: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				484
+			],
+			"allTests": [
+				{
+					"Código esperado en la versión vulnerable: 200": true
+				}
+			]
+		},
+		{
+			"id": "0f35a3e9-3830-4d34-b9ea-06265c0e188b",
+			"name": "ana envía un pedido con productoId «abc» (400)",
+			"url": "http://localhost:8080/api/pedidos",
+			"time": 46,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Código esperado: 400": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 400": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				46
+			],
+			"allTests": [
+				{
+					"Código esperado: 400": true
+				}
+			]
+		},
+		{
+			"id": "d985b572-cd30-4864-824e-158e6d4c5763",
+			"name": "ana envía el pedido como una lista (400)",
+			"url": "http://localhost:8080/api/pedidos",
+			"time": 13,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Código esperado: 400": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 400": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				13
+			],
+			"allTests": [
+				{
+					"Código esperado: 400": true
+				}
+			]
+		},
+		{
+			"id": "6dc9710a-f73f-4d22-b757-1e326b969563",
+			"name": "ana envía un pedido sin líneas (400)",
+			"url": "http://localhost:8080/api/pedidos",
+			"time": 51,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Código esperado: 400": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 400": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				51
+			],
+			"allTests": [
+				{
+					"Código esperado: 400": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 1542,
+	"collection": {
+		"requests": [
+			{
+				"id": "ab8ed0f3-6df6-45c4-af3c-8f0682ac2947",
+				"method": "POST"
+			},
+			{
+				"id": "59744e1e-e4aa-400e-ad7d-fdb7badf7193",
+				"method": "GET"
+			},
+			{
+				"id": "e6a6031b-5f42-408f-bdbf-e29385cb8ea9",
+				"method": "GET"
+			},
+			{
+				"id": "8c7498ae-5d7a-4fce-aa36-b3ee1b9ec4ae",
+				"method": "GET"
+			},
+			{
+				"id": "c35ab007-117d-4ebd-80f6-ecde8fb9c74c",
+				"method": "GET"
+			},
+			{
+				"id": "b97a160e-6b6e-4976-9c7e-ff2082bd78a8",
+				"method": "GET"
+			},
+			{
+				"id": "0f35a3e9-3830-4d34-b9ea-06265c0e188b",
+				"method": "POST"
+			},
+			{
+				"id": "d985b572-cd30-4864-824e-158e6d4c5763",
+				"method": "POST"
+			},
+			{
+				"id": "6dc9710a-f73f-4d22-b757-1e326b969563",
+				"method": "POST"
+			}
+		]
+	}
+}

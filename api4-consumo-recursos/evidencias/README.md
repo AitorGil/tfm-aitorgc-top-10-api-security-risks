@@ -1,6 +1,6 @@
 # Evidencias del caso API4 (consumo de recursos)
 
-En esta carpeta se guardan las evidencias de cada ejecución de la ficha de prueba (apartados 3 y 6 del [README del caso](../README.md)). Cada ficha se ejecuta al menos dos veces: una durante la implementación del caso y otra durante la verificación de reproducibilidad, partiendo siempre del ejemplo reiniciado (`docker compose down` y `docker compose up --build`).
+En esta carpeta se guardan las evidencias de cada ejecución de la ficha de prueba (apartados 3 y 6 del [README del caso](../README.md)). Cada ficha se ejecuta al menos dos veces: una durante la implementación del caso y otra durante la verificación de reproducibilidad, partiendo siempre del ejemplo reiniciado (`docker compose down` y `docker compose up --build`). Hay además una tercera ejecución (e3), más ligera, en un equipo limpio con Windows 11: la colección de Postman del caso, ejecutada con el *Collection Runner* y sin capturas paso a paso (ver [Verificación en un equipo limpio](../../verificacion-entorno-limpio/README.md)).
 
 ## Qué se guarda
 
@@ -22,7 +22,7 @@ En esta carpeta se guardan las evidencias de cada ejecución de la ficha de prue
 2026-12-07_e1_corregido_logs.log
 ```
 
-- `<ejecución>`: `e1` (implementación) o `e2` (verificación de reproducibilidad).
+- `<ejecución>`: `e1` (implementación), `e2` (verificación de reproducibilidad) o `e3` (comprobación en un equipo limpio; sus ficheros se nombran como se indica en el último apartado).
 - `<versión>`: `vulnerable` o `corregido`.
 
 ## Registro de resultados
@@ -51,3 +51,22 @@ Una fila por paso y versión. «Resultado obtenido» recoge lo observado (códig
 | 06/12/2026 | e2 | corregido | 5 | 200 con 50 productos (unos 7 KB), `"tamano": 50` | 200, `"tamano": 50`, `"totalPaginas": 2001`, 7,29 KB, 38 ms | Sí | [captura](2026-12-06_e2_corregido_paso05_ana-pide-un-millon-de-productos.png) |
 | 06/12/2026 | e2 | corregido | 6 | Unos milisegundos por petición; la memoria no cambia | 20 peticiones con 200, de 0,07 a 0,15 s (media 0,11 s). `docker stats` (después del ataque): 351 MB, 0,23 % de CPU y 251 kB enviados | Sí | [salida de curl](2026-12-06_e2_corregido_paso06_ataque-repetido.txt) · [docker stats](2026-12-06_e2_corregido_paso06_docker-stats.png) · [log](2026-12-06_e2_corregido_logs.log) |
 | 06/12/2026 | e2 | corregido | 7 | 200 en unos milisegundos | 200 en 13 ms (Postman); 0,024 s en la salida de `curl` | Sí | [captura](2026-12-06_e2_corregido_paso07_bruno-consulta-producto-1.png) · [salida de curl](2026-12-06_e2_corregido_paso06_ataque-repetido.txt) |
+
+## Ejecución e3 (equipo limpio)
+
+Comprobación en un equipo limpio con Windows 11 (procedimiento y versiones en [Verificación en un equipo limpio](../../verificacion-entorno-limpio/README.md)). Cada versión se arranca de cero y se ejecuta la colección completa con el *Collection Runner* de Postman. El script de la colección compara el código HTTP de cada respuesta con el esperado. La versión corregida se arranca otra vez de cero para ejecutar la colección de la base (`postman/pedidos-base.postman_collection.json`).
+
+En lugar de una captura por paso, cada ejecución deja tres ficheros:
+
+```
+<fecha>_e3_<versión>_runner.png        # resultados del Runner
+<fecha>_e3_<versión>_runner.json       # exportación de la ejecución desde Postman
+<fecha>_e3_<versión>_logs.log          # docker compose logs de la aplicación
+<fecha>_e3_corregido_base_runner.png   # lo mismo con la colección de la base
+```
+
+| Fecha | Versión | Colección | Resultado esperado | Resultado obtenido | ¿Coincide? | Evidencia |
+|---|---|---|---|---|---|---|
+| 16/12/2026 | vulnerable | Del caso | Todos los productos en una sola página | 15 de 15 tests superados: 100.008 productos de 100.008, tamaño de página 1.000.000, 15.247 KB en 831 ms; sin avisos `WARN` | Sí | [captura](2026-12-16_e3_vulnerable_runner.png) · [JSON](2026-12-16_e3_vulnerable_runner.json) · [log](2026-12-16_e3_vulnerable_logs.log) |
+| 16/12/2026 | corregido | Del caso | 50 productos por página | 15 de 15 tests superados: 50 productos de 100.008, tamaño de página 50, 7 KB en 29 ms; sin avisos `WARN` | Sí | [captura](2026-12-16_e3_corregido_runner.png) · [JSON](2026-12-16_e3_corregido_runner.json) · [log](2026-12-16_e3_corregido_logs.log) |
+| 17/12/2026 | corregido | De la base | Todos los códigos esperados, salvo «Obtener producto inexistente (404)», que da 200 porque el producto 99 existe en este caso (migración `V3`) | 41 de 42 tests superados: solo falla «Obtener producto inexistente (404)», con 200; 9 avisos `WARN`, los de la colección | Sí | [captura](2026-12-17_e3_corregido_base_runner.png) · [JSON](2026-12-17_e3_corregido_base_runner.json) · [log](2026-12-17_e3_corregido_base_logs.log) |

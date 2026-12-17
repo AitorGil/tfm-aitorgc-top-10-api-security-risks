@@ -1,0 +1,83 @@
+app-1  | 
+app-1  |   .   ____          _            __ _ _
+app-1  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+app-1  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+app-1  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+app-1  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+app-1  |  =========|_|==============|___/=/_/_/_/
+app-1  | 
+app-1  |  :: Spring Boot ::                (v4.2.0)
+app-1  | 
+app-1  | 2026-12-16T15:36:44.044Z  INFO 1 --- [pedidos-api5-bfla] [           main] e.a.tfm.pedidos.PedidosApplication       : Starting PedidosApplication v1.0.0 using Java 21.0.13.1 with PID 1 (/app/app.jar started by app in /app)
+app-1  | 2026-12-16T15:36:44.048Z  INFO 1 --- [pedidos-api5-bfla] [           main] e.a.tfm.pedidos.PedidosApplication       : No active profile set, falling back to 1 default profile: "default"
+app-1  | 2026-12-16T15:36:45.130Z  INFO 1 --- [pedidos-api5-bfla] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+app-1  | 2026-12-16T15:36:45.210Z  INFO 1 --- [pedidos-api5-bfla] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 69 ms. Found 4 JPA repository interfaces.
+app-1  | 2026-12-16T15:36:46.070Z  INFO 1 --- [pedidos-api5-bfla] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+app-1  | 2026-12-16T15:36:46.090Z  INFO 1 --- [pedidos-api5-bfla] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+app-1  | 2026-12-16T15:36:46.090Z  INFO 1 --- [pedidos-api5-bfla] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+app-1  | 2026-12-16T15:36:46.120Z  INFO 1 --- [pedidos-api5-bfla] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1997 ms
+app-1  | 2026-12-16T15:36:46.568Z  INFO 1 --- [pedidos-api5-bfla] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+app-1  | 2026-12-16T15:36:46.761Z  INFO 1 --- [pedidos-api5-bfla] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@77bb916f
+app-1  | 2026-12-16T15:36:46.762Z  INFO 1 --- [pedidos-api5-bfla] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+app-1  | 2026-12-16T15:36:46.785Z  INFO 1 --- [pedidos-api5-bfla] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://db:5432/pedidos (PostgreSQL 18.7)
+app-1  | 2026-12-16T15:36:46.848Z  INFO 1 --- [pedidos-api5-bfla] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+app-1  | 2026-12-16T15:36:46.851Z  INFO 1 --- [pedidos-api5-bfla] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.020s)
+app-1  | 2026-12-16T15:36:46.866Z  INFO 1 --- [pedidos-api5-bfla] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+app-1  | 2026-12-16T15:36:46.913Z  INFO 1 --- [pedidos-api5-bfla] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+app-1  | 2026-12-16T15:36:46.930Z  INFO 1 --- [pedidos-api5-bfla] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - esquema"
+app-1  | 2026-12-16T15:36:46.967Z  INFO 1 --- [pedidos-api5-bfla] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - datos iniciales"
+app-1  | 2026-12-16T15:36:46.975Z  INFO 1 --- [pedidos-api5-bfla] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+app-1  | | setval |
+app-1  | +--------+
+app-1  | | 3      |
+app-1  | +--------+
+app-1  | 
+app-1  | 2026-12-16T15:36:46.976Z  INFO 1 --- [pedidos-api5-bfla] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+app-1  | | setval |
+app-1  | +--------+
+app-1  | | 8      |
+app-1  | +--------+
+app-1  | 
+app-1  | 2026-12-16T15:36:46.977Z  INFO 1 --- [pedidos-api5-bfla] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+app-1  | | setval |
+app-1  | +--------+
+app-1  | | 5      |
+app-1  | +--------+
+app-1  | 
+app-1  | 2026-12-16T15:36:46.978Z  INFO 1 --- [pedidos-api5-bfla] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+app-1  | | setval |
+app-1  | +--------+
+app-1  | | 8      |
+app-1  | +--------+
+app-1  | 
+app-1  | 2026-12-16T15:36:46.989Z  INFO 1 --- [pedidos-api5-bfla] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.029s)
+app-1  | 2026-12-16T15:36:47.105Z  INFO 1 --- [pedidos-api5-bfla] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+app-1  | 2026-12-16T15:36:47.167Z  INFO 1 --- [pedidos-api5-bfla] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+app-1  | 2026-12-16T15:36:47.577Z  INFO 1 --- [pedidos-api5-bfla] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+app-1  | 2026-12-16T15:36:47.667Z  INFO 1 --- [pedidos-api5-bfla] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+app-1  | 	Database JDBC URL [jdbc:postgresql://db:5432/pedidos]
+app-1  | 	Database driver: PostgreSQL JDBC Driver
+app-1  | 	Database dialect: PostgreSQLDialect
+app-1  | 	Database version: 18.7
+app-1  | 	Default catalog/schema: pedidos/public
+app-1  | 	Autocommit mode: undefined/unknown
+app-1  | 	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+app-1  | 	JDBC fetch size: none
+app-1  | 	Pool: DataSourceConnectionProvider
+app-1  | 	Minimum pool size: undefined/unknown
+app-1  | 	Maximum pool size: undefined/unknown
+app-1  | 2026-12-16T15:36:49.062Z  INFO 1 --- [pedidos-api5-bfla] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+app-1  | 2026-12-16T15:36:49.111Z  INFO 1 --- [pedidos-api5-bfla] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+app-1  | 2026-12-16T15:36:49.287Z  INFO 1 --- [pedidos-api5-bfla] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+app-1  | 2026-12-16T15:36:49.897Z  INFO 1 --- [pedidos-api5-bfla] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name usuarioDetailsService
+app-1  | 2026-12-16T15:36:50.729Z  INFO 1 --- [pedidos-api5-bfla] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+app-1  | 2026-12-16T15:36:50.813Z  INFO 1 --- [pedidos-api5-bfla] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+app-1  | 2026-12-16T15:36:50.831Z  INFO 1 --- [pedidos-api5-bfla] [           main] e.a.tfm.pedidos.PedidosApplication       : Started PedidosApplication in 7.297 seconds (process running for 7.961)
+app-1  | 2026-12-16T15:36:53.388Z  INFO 1 --- [pedidos-api5-bfla] [nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+app-1  | 2026-12-16T15:36:53.388Z  INFO 1 --- [pedidos-api5-bfla] [nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+app-1  | 2026-12-16T15:36:53.390Z  INFO 1 --- [pedidos-api5-bfla] [nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+app-1  | 2026-12-16T15:36:54.702Z  WARN 1 --- [pedidos-api5-bfla] [nio-8080-exec-4] e.a.t.p.e.GlobalExceptionHandler         : Acceso denegado: usuario=ana peticion=GET /api/admin/usuarios
+app-1  | 2026-12-16T15:36:54.810Z  WARN 1 --- [pedidos-api5-bfla] [nio-8080-exec-7] e.a.t.p.e.GlobalExceptionHandler         : Acceso denegado: usuario=ana peticion=POST /api/productos
+app-1  | 2026-12-16T15:36:54.886Z  WARN 1 --- [pedidos-api5-bfla] [io-8080-exec-10] e.a.t.p.e.GlobalExceptionHandler         : Acceso denegado: usuario=ana peticion=PUT /api/productos/1
+app-1  | 2026-12-16T15:36:54.982Z  WARN 1 --- [pedidos-api5-bfla] [nio-8080-exec-3] e.a.t.p.e.GlobalExceptionHandler         : Acceso denegado: usuario=ana peticion=DELETE /api/productos/9
+app-1  | 2026-12-16T15:36:55.060Z  WARN 1 --- [pedidos-api5-bfla] [nio-8080-exec-6] e.a.t.p.e.GlobalExceptionHandler         : Acceso denegado: usuario=ana peticion=GET /api/admin/estadisticas

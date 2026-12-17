@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "API3 - Broken Object Property Level Authorization (BOPLA)",
-    "description": "Ficha de prueba del caso API3:2023. Sirve para la versión **vulnerable** y para la **corregida**: el nombre de cada petición indica el código esperado en cada una. En los pasos 4, 5 y 8 el código es el mismo y lo que cambia es el cuerpo de la respuesta (ver la descripción de cada petición).\n\n**Uso**\n\n1. Arranca una de las dos versiones desde `api3-bopla/vulnerable/` o `api3-bopla/corregido/` con `docker compose up --build`.\n2. Ejecuta las carpetas en orden (o la colección entera con el *Collection Runner*).\n3. Para probar la otra versión: `docker compose down`, arranca la otra carpeta y repite. Así se parte siempre de los datos iniciales (ana vuelve a tener el rol USER).\n\nDatos iniciales: **ana** (usuario A) tiene rol USER.",
+    "description": "Ficha de prueba del caso API3:2023. Sirve para la versión **vulnerable** y para la **corregida**: el nombre de cada petición indica el código esperado en cada una. En los pasos 4, 5 y 8 el código es el mismo y lo que cambia es el cuerpo de la respuesta (ver la descripción de cada petición).\n\n**Uso**\n\n1. Arranca una de las dos versiones desde `api3-bopla/vulnerable/` o `api3-bopla/corregido/` con `docker compose up --build`.\n2. Antes de ejecutar, escribe la versión que vas a probar en la variable de colección `version`: `vulnerable` o `corregido`. Un script de la colección compara el código de cada respuesta con el esperado y muestra el resultado en la pestaña *Test Results* (y en el resumen del *Collection Runner*).\n3. Ejecuta las carpetas en orden (o la colección entera con el *Collection Runner*).\n4. Para probar la otra versión: `docker compose down`, arranca la otra carpeta y repite. Así se parte siempre de los datos iniciales (ana vuelve a tener el rol USER).\n\nDatos iniciales: **ana** (usuario A) tiene rol USER.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -332,6 +332,46 @@
       ]
     }
   ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Comprueba que el código HTTP de cada respuesta es el esperado. El código esperado va al",
+          "// final del nombre de la petición: «(200)», «(200, se aplican 50)» o, si depende de la",
+          "// versión, «(vulnerable: 200 · corregido: 404)». En este último caso, la variable de",
+          "// colección «version» indica qué versión se está probando: vulnerable o corregido.",
+          "const parentesis = pm.info.requestName.match(/\\(([^()]*)\\)\\s*$/);",
+          "if (parentesis) {",
+          "    const texto = parentesis[1];",
+          "    if (texto.includes(\"vulnerable:\")) {",
+          "        const version = pm.collectionVariables.get(\"version\");",
+          "        if (version !== \"vulnerable\" && version !== \"corregido\") {",
+          "            pm.test(\"Indica la versión en la variable de colección «version»: vulnerable o corregido\", () => {",
+          "                pm.expect.fail(`la variable «version» vale «${version || \"\"}»`);",
+          "            });",
+          "        } else {",
+          "            const codigo = texto.match(new RegExp(`${version}:\\\\s*(\\\\d{3})`));",
+          "            const esperado = Number(codigo[1]);",
+          "            pm.test(`Código esperado en la versión ${version}: ${esperado}`, () => {",
+          "                pm.response.to.have.status(esperado);",
+          "            });",
+          "        }",
+          "    } else {",
+          "        const codigo = texto.match(/^(\\d{3})/);",
+          "        if (codigo) {",
+          "            const esperado = Number(codigo[1]);",
+          "            pm.test(`Código esperado: ${esperado}`, () => {",
+          "                pm.response.to.have.status(esperado);",
+          "            });",
+          "        }",
+          "    }",
+          "}"
+        ]
+      }
+    }
+  ],
   "variable": [
     {
       "key": "baseUrl",
@@ -339,6 +379,10 @@
     },
     {
       "key": "tokenAna",
+      "value": ""
+    },
+    {
+      "key": "version",
       "value": ""
     }
   ]

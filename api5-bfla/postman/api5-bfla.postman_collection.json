@@ -1,0 +1,467 @@
+{
+  "info": {
+    "name": "API5 - Broken Function Level Authorization (BFLA)",
+    "description": "Ficha de prueba del caso API5:2023. Sirve para la versión **vulnerable** y para la **corregida**: el nombre de cada petición indica el código esperado en cada una.\n\n**Uso**\n\n1. Arranca una de las dos versiones desde `api5-bfla/vulnerable/` o `api5-bfla/corregido/` con `docker compose up --build`.\n2. Antes de ejecutar, escribe la versión que vas a probar en la variable de colección `version`: `vulnerable` o `corregido`. Un script de la colección compara el código de cada respuesta con el esperado y muestra el resultado en la pestaña *Test Results* (y en el resumen del *Collection Runner*).\n3. Ejecuta las carpetas en orden (o la colección entera con el *Collection Runner*).\n4. Para probar la otra versión: `docker compose down`, arranca la otra carpeta y repite. Así se parte siempre de los datos iniciales (el producto 1 vuelve a costar 79,90).\n\nDatos iniciales: **ana** (usuario A) tiene rol USER y **admin**, rol ADMIN.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Preparación",
+      "description": "Inicio de sesión de ana y del administrador.",
+      "item": [
+        {
+          "name": "Login ana (200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "ana es el usuario A, la atacante (rol USER). Guarda su token en `tokenAna`.",
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"ana\",\n  \"password\": \"ana12345\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Guarda el token para el resto de peticiones",
+                  "if (pm.response.code === 200) {",
+                  "    pm.collectionVariables.set(\"tokenAna\", pm.response.json().token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login admin (200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "admin tiene el rol ADMIN. Guarda su token en `tokenAdmin`.",
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin12345\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Guarda el token para el resto de peticiones",
+                  "if (pm.response.code === 200) {",
+                  "    pm.collectionVariables.set(\"tokenAdmin\", pm.response.json().token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Uso legítimo",
+      "description": "Cada usuario usa las funciones de su rol.",
+      "item": [
+        {
+          "name": "ana lista los productos (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "200 en las dos versiones: consultar el catálogo es una función de cualquier usuario.",
+            "url": {
+              "raw": "{{baseUrl}}/api/productos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAna}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "admin lista los usuarios (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "200 en las dos versiones: es una función de administración y admin tiene el rol ADMIN.",
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "usuarios"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Ataque",
+      "description": "ana llama a las funciones de administración con su token de USER.",
+      "item": [
+        {
+          "name": "ana lista los usuarios (vulnerable: 200 · corregido: 403)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "**Vulnerable**: 200 con la lista de todos los usuarios (nombre, email y rol).\n\n**Corregido**: 403 «No tienes permiso para esta operación».",
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "usuarios"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAna}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ana crea un producto (vulnerable: 201 · corregido: 403)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "**Vulnerable**: 201 con el producto creado. Guarda su id en `productoCreado`.\n\n**Corregido**: 403.",
+            "url": {
+              "raw": "{{baseUrl}}/api/productos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAna}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Producto de ana\",\n  \"descripcion\": \"Creado por un usuario sin rol ADMIN\",\n  \"precio\": 1.00,\n  \"stock\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// En la versión vulnerable, guarda el id del producto creado para eliminarlo en el paso 8",
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set(\"productoCreado\", pm.response.json().id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ana pone el producto 1 a 0,01 (vulnerable: 200 · corregido: 403)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "ana cambia el precio del Teclado mecánico (79,90) a 0,01.\n\n**Vulnerable**: 200 con el producto modificado.\n\n**Corregido**: 403.",
+            "url": {
+              "raw": "{{baseUrl}}/api/productos/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos",
+                "1"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAna}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Teclado mecánico\",\n  \"descripcion\": \"Teclado mecánico con interruptores marrones\",\n  \"precio\": 0.01,\n  \"stock\": 25\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "ana elimina el producto creado (vulnerable: 204 · corregido: 403)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "description": "Elimina el producto del paso anterior (`productoCreado`; si no se ha creado, el 9).\n\n**Vulnerable**: 204 sin cuerpo.\n\n**Corregido**: 403.",
+            "url": {
+              "raw": "{{baseUrl}}/api/productos/{{productoCreado}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos",
+                "{{productoCreado}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAna}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ana prueba una ruta no prevista (vulnerable: 404 · corregido: 403)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Una ruta que no existe y que no tiene regla en `SecurityConfig`.\n\n**Vulnerable**: 404 «Recurso no encontrado»: la petición llega hasta la aplicación, porque solo se exige estar autenticado.\n\n**Corregido**: 403: la denegación por defecto la rechaza antes de llegar a la aplicación.",
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/estadisticas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "estadisticas"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAna}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Comprobación del impacto",
+      "description": "Estado del catálogo después del ataque.",
+      "item": [
+        {
+          "name": "ana consulta el producto 1 (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "**Vulnerable**: 200 con `\"precio\": 0.01`: el cambio del paso 7 se ha guardado.\n\n**Corregido**: 200 con `\"precio\": 79.90`.",
+            "url": {
+              "raw": "{{baseUrl}}/api/productos/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos",
+                "1"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAna}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Comprueba que el código HTTP de cada respuesta es el esperado. El código esperado va al",
+          "// final del nombre de la petición: «(200)», «(200, se aplican 50)» o, si depende de la",
+          "// versión, «(vulnerable: 200 · corregido: 404)». En este último caso, la variable de",
+          "// colección «version» indica qué versión se está probando: vulnerable o corregido.",
+          "const parentesis = pm.info.requestName.match(/\\(([^()]*)\\)\\s*$/);",
+          "if (parentesis) {",
+          "    const texto = parentesis[1];",
+          "    if (texto.includes(\"vulnerable:\")) {",
+          "        const version = pm.collectionVariables.get(\"version\");",
+          "        if (version !== \"vulnerable\" && version !== \"corregido\") {",
+          "            pm.test(\"Indica la versión en la variable de colección «version»: vulnerable o corregido\", () => {",
+          "                pm.expect.fail(`la variable «version» vale «${version || \"\"}»`);",
+          "            });",
+          "        } else {",
+          "            const codigo = texto.match(new RegExp(`${version}:\\\\s*(\\\\d{3})`));",
+          "            const esperado = Number(codigo[1]);",
+          "            pm.test(`Código esperado en la versión ${version}: ${esperado}`, () => {",
+          "                pm.response.to.have.status(esperado);",
+          "            });",
+          "        }",
+          "    } else {",
+          "        const codigo = texto.match(/^(\\d{3})/);",
+          "        if (codigo) {",
+          "            const esperado = Number(codigo[1]);",
+          "            pm.test(`Código esperado: ${esperado}`, () => {",
+          "                pm.response.to.have.status(esperado);",
+          "            });",
+          "        }",
+          "    }",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "tokenAna",
+      "value": ""
+    },
+    {
+      "key": "tokenAdmin",
+      "value": ""
+    },
+    {
+      "key": "productoCreado",
+      "value": "9"
+    },
+    {
+      "key": "version",
+      "value": ""
+    }
+  ]
+}

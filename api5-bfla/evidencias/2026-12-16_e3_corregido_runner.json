@@ -1,0 +1,332 @@
+{
+	"id": "60defbfb-c0f3-4e65-afea-afa3c1d23eed",
+	"name": "API5 - Broken Function Level Authorization (BFLA)",
+	"timestamp": "2026-12-16T15:36:55.196Z",
+	"collection_id": "oculto-ad05330c-8aa4-4a8c-806b-77392ffcc5ab",
+	"folder_id": 0,
+	"environment_id": "0",
+	"totalPass": 10,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2026-12-16T15:36:52.881Z",
+	"totalFail": 0,
+	"results": [
+		{
+			"id": "cf57938a-4b05-4393-92d5-db41d324afde",
+			"name": "Login ana (200)",
+			"url": "http://localhost:8080/api/auth/login",
+			"time": 823,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				823
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "a6e25449-c50c-4791-9041-fb7afa84587d",
+			"name": "Login admin (200)",
+			"url": "http://localhost:8080/api/auth/login",
+			"time": 114,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				114
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "06b57fe8-38fe-4a9a-bb5a-ce903be42947",
+			"name": "ana lista los productos (200)",
+			"url": "http://localhost:8080/api/productos",
+			"time": 74,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				74
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "f8ecab28-dac7-491d-8e23-63afabb04944",
+			"name": "admin lista los usuarios (200)",
+			"url": "http://localhost:8080/api/admin/usuarios",
+			"time": 23,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				23
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "2456766e-5f12-4bf6-a489-29325e2798bc",
+			"name": "ana lista los usuarios (vulnerable: 200 · corregido: 403)",
+			"url": "http://localhost:8080/api/admin/usuarios",
+			"time": 25,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Código esperado en la versión corregido: 403": true
+			},
+			"testPassFailCounts": {
+				"Código esperado en la versión corregido: 403": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				25
+			],
+			"allTests": [
+				{
+					"Código esperado en la versión corregido: 403": true
+				}
+			]
+		},
+		{
+			"id": "3b15af3f-1000-4475-bb16-5a89bfd7dc2f",
+			"name": "ana crea un producto (vulnerable: 201 · corregido: 403)",
+			"url": "http://localhost:8080/api/productos",
+			"time": 14,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Código esperado en la versión corregido: 403": true
+			},
+			"testPassFailCounts": {
+				"Código esperado en la versión corregido: 403": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				14
+			],
+			"allTests": [
+				{
+					"Código esperado en la versión corregido: 403": true
+				}
+			]
+		},
+		{
+			"id": "9dde765f-bf57-4a75-9999-3fc6976968aa",
+			"name": "ana pone el producto 1 a 0,01 (vulnerable: 200 · corregido: 403)",
+			"url": "http://localhost:8080/api/productos/1",
+			"time": 9,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Código esperado en la versión corregido: 403": true
+			},
+			"testPassFailCounts": {
+				"Código esperado en la versión corregido: 403": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				9
+			],
+			"allTests": [
+				{
+					"Código esperado en la versión corregido: 403": true
+				}
+			]
+		},
+		{
+			"id": "86f4e48a-af68-4f88-a732-01a455b365c4",
+			"name": "ana elimina el producto creado (vulnerable: 204 · corregido: 403)",
+			"url": "http://localhost:8080/api/productos/9",
+			"time": 11,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Código esperado en la versión corregido: 403": true
+			},
+			"testPassFailCounts": {
+				"Código esperado en la versión corregido: 403": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				11
+			],
+			"allTests": [
+				{
+					"Código esperado en la versión corregido: 403": true
+				}
+			]
+		},
+		{
+			"id": "5bd686f3-24db-4e6f-9c79-7f3208c9b795",
+			"name": "ana prueba una ruta no prevista (vulnerable: 404 · corregido: 403)",
+			"url": "http://localhost:8080/api/admin/estadisticas",
+			"time": 10,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Código esperado en la versión corregido: 403": true
+			},
+			"testPassFailCounts": {
+				"Código esperado en la versión corregido: 403": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				10
+			],
+			"allTests": [
+				{
+					"Código esperado en la versión corregido: 403": true
+				}
+			]
+		},
+		{
+			"id": "de94f864-d11f-469a-9ca8-ce24c1f3be69",
+			"name": "ana consulta el producto 1 (200)",
+			"url": "http://localhost:8080/api/productos/1",
+			"time": 23,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				23
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 1126,
+	"collection": {
+		"requests": [
+			{
+				"id": "cf57938a-4b05-4393-92d5-db41d324afde",
+				"method": "POST"
+			},
+			{
+				"id": "a6e25449-c50c-4791-9041-fb7afa84587d",
+				"method": "POST"
+			},
+			{
+				"id": "06b57fe8-38fe-4a9a-bb5a-ce903be42947",
+				"method": "GET"
+			},
+			{
+				"id": "f8ecab28-dac7-491d-8e23-63afabb04944",
+				"method": "GET"
+			},
+			{
+				"id": "2456766e-5f12-4bf6-a489-29325e2798bc",
+				"method": "GET"
+			},
+			{
+				"id": "3b15af3f-1000-4475-bb16-5a89bfd7dc2f",
+				"method": "POST"
+			},
+			{
+				"id": "9dde765f-bf57-4a75-9999-3fc6976968aa",
+				"method": "PUT"
+			},
+			{
+				"id": "86f4e48a-af68-4f88-a732-01a455b365c4",
+				"method": "DELETE"
+			},
+			{
+				"id": "5bd686f3-24db-4e6f-9c79-7f3208c9b795",
+				"method": "GET"
+			},
+			{
+				"id": "de94f864-d11f-469a-9ca8-ce24c1f3be69",
+				"method": "GET"
+			}
+		]
+	}
+}

@@ -1,0 +1,1324 @@
+{
+	"id": "0998eb01-d2b1-4d80-abc2-8b8e2988b6b4",
+	"name": "Pedidos - aplicación base",
+	"timestamp": "2026-12-17T07:23:43.228Z",
+	"collection_id": "oculto-bea06362-311e-4750-a021-34c7b6d0a94c",
+	"folder_id": 0,
+	"environment_id": "0",
+	"totalPass": 42,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2026-12-17T07:23:37.187Z",
+	"totalFail": 0,
+	"results": [
+		{
+			"id": "df37e9d8-9834-456c-9412-d4b3134e6aea",
+			"name": "Login ana (200)",
+			"url": "http://localhost:8080/api/auth/login",
+			"time": 836,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				836
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "7a36427c-f8a7-4c3c-a344-421a80ce6257",
+			"name": "Login bruno (200)",
+			"url": "http://localhost:8080/api/auth/login",
+			"time": 112,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				112
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "aad490cf-11ed-4d38-a967-77fcd32a0d36",
+			"name": "Login admin (200)",
+			"url": "http://localhost:8080/api/auth/login",
+			"time": 111,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				111
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "46cfe96c-cceb-4c33-9deb-00cbcd0c176d",
+			"name": "Login con contraseña incorrecta (401)",
+			"url": "http://localhost:8080/api/auth/login",
+			"time": 127,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Código esperado: 401": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 401": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				127
+			],
+			"allTests": [
+				{
+					"Código esperado: 401": true
+				}
+			]
+		},
+		{
+			"id": "d98a1c85-0325-4e22-a9fc-74089fed095e",
+			"name": "Login sin datos (400)",
+			"url": "http://localhost:8080/api/auth/login",
+			"time": 32,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Código esperado: 400": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 400": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				32
+			],
+			"allTests": [
+				{
+					"Código esperado: 400": true
+				}
+			]
+		},
+		{
+			"id": "c66c0faa-c1e3-4faf-a79a-48bd09a75de2",
+			"name": "Listar productos (200)",
+			"url": "http://localhost:8080/api/productos?page=0&size=5",
+			"time": 129,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				129
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "2ce9d0cb-7261-4677-b054-7dd2f38c84b2",
+			"name": "Listar productos ordenados por precio (200)",
+			"url": "http://localhost:8080/api/productos?sort=precio,desc",
+			"time": 17,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				17
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "9c1f60ac-81d1-47f4-8c1e-349f5e1680f8",
+			"name": "Listar productos con size=500 (200, se aplican 50)",
+			"url": "http://localhost:8080/api/productos?size=500",
+			"time": 17,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				17
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "ca262cf9-5757-4e45-8a88-49d24f16f030",
+			"name": "Listar productos con sort inventado (400)",
+			"url": "http://localhost:8080/api/productos?sort=inventado",
+			"time": 20,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Código esperado: 400": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 400": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				20
+			],
+			"allTests": [
+				{
+					"Código esperado: 400": true
+				}
+			]
+		},
+		{
+			"id": "af9d94cc-266a-4b2e-b386-50d8a417d5d7",
+			"name": "Obtener producto 1 (200)",
+			"url": "http://localhost:8080/api/productos/1",
+			"time": 29,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				29
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "f92cebeb-8f7b-4e68-9fb5-2814774a8569",
+			"name": "Obtener producto inexistente (404)",
+			"url": "http://localhost:8080/api/productos/99",
+			"time": 13,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Código esperado: 404": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 404": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				13
+			],
+			"allTests": [
+				{
+					"Código esperado: 404": true
+				}
+			]
+		},
+		{
+			"id": "0a36d29f-c58d-4e4e-a683-9897ed3126d2",
+			"name": "Crear producto como USER (403)",
+			"url": "http://localhost:8080/api/productos",
+			"time": 12,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Código esperado: 403": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 403": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				12
+			],
+			"allTests": [
+				{
+					"Código esperado: 403": true
+				}
+			]
+		},
+		{
+			"id": "fd00ec25-8236-4927-aecf-2eae01fc77a9",
+			"name": "Crear producto (201)",
+			"url": "http://localhost:8080/api/productos",
+			"time": 72,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Código esperado: 201": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 201": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				72
+			],
+			"allTests": [
+				{
+					"Código esperado: 201": true
+				}
+			]
+		},
+		{
+			"id": "ef2c6d23-855e-4713-a896-fcfa0c1ba341",
+			"name": "Crear producto no válido (400)",
+			"url": "http://localhost:8080/api/productos",
+			"time": 40,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Código esperado: 400": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 400": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				40
+			],
+			"allTests": [
+				{
+					"Código esperado: 400": true
+				}
+			]
+		},
+		{
+			"id": "348097f0-89f0-4726-b1c5-11305056b634",
+			"name": "Crear producto con precio demasiado alto (400)",
+			"url": "http://localhost:8080/api/productos",
+			"time": 13,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Código esperado: 400": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 400": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				13
+			],
+			"allTests": [
+				{
+					"Código esperado: 400": true
+				}
+			]
+		},
+		{
+			"id": "075c1836-1a9c-496d-8dab-6826747ec4fa",
+			"name": "Modificar producto creado (200)",
+			"url": "http://localhost:8080/api/productos/9",
+			"time": 23,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				23
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "1147e2aa-5dfd-4036-9aeb-b9bceb80960e",
+			"name": "Eliminar producto con pedidos (409)",
+			"url": "http://localhost:8080/api/productos/1",
+			"time": 27,
+			"responseCode": {
+				"code": 409,
+				"name": "Conflict"
+			},
+			"tests": {
+				"Código esperado: 409": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 409": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				27
+			],
+			"allTests": [
+				{
+					"Código esperado: 409": true
+				}
+			]
+		},
+		{
+			"id": "791c5891-fb3e-4e5b-8c5c-ea6ea88df895",
+			"name": "Eliminar producto creado (204)",
+			"url": "http://localhost:8080/api/productos/9",
+			"time": 22,
+			"responseCode": {
+				"code": 204,
+				"name": "No Content"
+			},
+			"tests": {
+				"Código esperado: 204": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 204": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				22
+			],
+			"allTests": [
+				{
+					"Código esperado: 204": true
+				}
+			]
+		},
+		{
+			"id": "b268d701-2f0b-40e4-9a09-52b834b9dbbe",
+			"name": "Listar mis pedidos (200)",
+			"url": "http://localhost:8080/api/pedidos?page=0&size=20",
+			"time": 86,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				86
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "4a8395a7-5fe9-4d37-bea5-cfc59a2e10ca",
+			"name": "Obtener pedido propio (200)",
+			"url": "http://localhost:8080/api/pedidos/1",
+			"time": 49,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				49
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "b1ce25b5-f793-40ad-97f5-ddb63c98944e",
+			"name": "Obtener pedido de otro usuario (404)",
+			"url": "http://localhost:8080/api/pedidos/4",
+			"time": 18,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Código esperado: 404": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 404": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				18
+			],
+			"allTests": [
+				{
+					"Código esperado: 404": true
+				}
+			]
+		},
+		{
+			"id": "b2e17245-cdaf-4bf7-be3b-325e6b0d359e",
+			"name": "Obtener el mismo pedido como bruno, su propietario (200)",
+			"url": "http://localhost:8080/api/pedidos/4",
+			"time": 17,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				17
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "fb7e66f7-6c06-4f33-b57e-d4c4b3eac86f",
+			"name": "Crear pedido (201)",
+			"url": "http://localhost:8080/api/pedidos",
+			"time": 91,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Código esperado: 201": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 201": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				91
+			],
+			"allTests": [
+				{
+					"Código esperado: 201": true
+				}
+			]
+		},
+		{
+			"id": "39748c21-2d18-46a6-95a1-a816eed69094",
+			"name": "Crear pedido sin stock suficiente (409)",
+			"url": "http://localhost:8080/api/pedidos",
+			"time": 22,
+			"responseCode": {
+				"code": 409,
+				"name": "Conflict"
+			},
+			"tests": {
+				"Código esperado: 409": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 409": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				22
+			],
+			"allTests": [
+				{
+					"Código esperado: 409": true
+				}
+			]
+		},
+		{
+			"id": "36561952-7156-400b-9d85-39bae734d476",
+			"name": "Crear pedido sin líneas (400)",
+			"url": "http://localhost:8080/api/pedidos",
+			"time": 13,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Código esperado: 400": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 400": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				13
+			],
+			"allTests": [
+				{
+					"Código esperado: 400": true
+				}
+			]
+		},
+		{
+			"id": "e7ce1bde-2d61-4305-9abb-3ca83baef5af",
+			"name": "Crear pedido con más de 5 unidades de un producto (400)",
+			"url": "http://localhost:8080/api/pedidos",
+			"time": 12,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Código esperado: 400": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 400": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				12
+			],
+			"allTests": [
+				{
+					"Código esperado: 400": true
+				}
+			]
+		},
+		{
+			"id": "ea6f9f76-30c1-4b05-ae99-d2ae009e3c86",
+			"name": "Crear segundo pedido (201)",
+			"url": "http://localhost:8080/api/pedidos",
+			"time": 21,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Código esperado: 201": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 201": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				21
+			],
+			"allTests": [
+				{
+					"Código esperado: 201": true
+				}
+			]
+		},
+		{
+			"id": "804e4469-8485-4fd6-8dae-45981ba08235",
+			"name": "Crear pedido con 3 pendientes (409)",
+			"url": "http://localhost:8080/api/pedidos",
+			"time": 15,
+			"responseCode": {
+				"code": 409,
+				"name": "Conflict"
+			},
+			"tests": {
+				"Código esperado: 409": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 409": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				15
+			],
+			"allTests": [
+				{
+					"Código esperado: 409": true
+				}
+			]
+		},
+		{
+			"id": "68fcf618-2076-46f2-8908-b8564938f1c5",
+			"name": "Cancelar pedido creado (200)",
+			"url": "http://localhost:8080/api/pedidos/6/cancelacion",
+			"time": 23,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				23
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "1130f602-f225-476b-b2f7-399d8dc5b8a2",
+			"name": "Cancelar pedido ya cancelado (409)",
+			"url": "http://localhost:8080/api/pedidos/6/cancelacion",
+			"time": 17,
+			"responseCode": {
+				"code": 409,
+				"name": "Conflict"
+			},
+			"tests": {
+				"Código esperado: 409": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 409": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				17
+			],
+			"allTests": [
+				{
+					"Código esperado: 409": true
+				}
+			]
+		},
+		{
+			"id": "0d5bfb62-ecc5-483f-b8ed-4cbb7c0c8fcb",
+			"name": "Cancelar segundo pedido creado (200)",
+			"url": "http://localhost:8080/api/pedidos/7/cancelacion",
+			"time": 19,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				19
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "067c596e-017c-454a-a0ee-a6a03181e6b9",
+			"name": "Cancelar pedido de otro usuario (404)",
+			"url": "http://localhost:8080/api/pedidos/4/cancelacion",
+			"time": 15,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Código esperado: 404": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 404": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				15
+			],
+			"allTests": [
+				{
+					"Código esperado: 404": true
+				}
+			]
+		},
+		{
+			"id": "d37d63ce-f298-4ca9-9ea8-f41139beedde",
+			"name": "Ver mi perfil (200)",
+			"url": "http://localhost:8080/api/usuarios/me",
+			"time": 15,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				15
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "bcd65ad6-631d-4c55-9646-27c9a521c0ef",
+			"name": "Modificar mi perfil (200)",
+			"url": "http://localhost:8080/api/usuarios/me",
+			"time": 35,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				35
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "5578542e-ea8e-4a32-a461-a415ea9c6752",
+			"name": "Modificar mi perfil con email no válido (400)",
+			"url": "http://localhost:8080/api/usuarios/me",
+			"time": 10,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Código esperado: 400": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 400": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				10
+			],
+			"allTests": [
+				{
+					"Código esperado: 400": true
+				}
+			]
+		},
+		{
+			"id": "79079379-047d-457d-a5ef-36ab372fe691",
+			"name": "Listar usuarios como ADMIN (200)",
+			"url": "http://localhost:8080/api/admin/usuarios?page=0&size=20",
+			"time": 16,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				16
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "32c0a407-4004-429c-9dd1-e958a0a7add2",
+			"name": "Listar usuarios como USER (403)",
+			"url": "http://localhost:8080/api/admin/usuarios",
+			"time": 10,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Código esperado: 403": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 403": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				10
+			],
+			"allTests": [
+				{
+					"Código esperado: 403": true
+				}
+			]
+		},
+		{
+			"id": "45789f41-64e8-47aa-956b-51d3a747cbee",
+			"name": "Health sin token (200)",
+			"url": "http://localhost:8080/actuator/health",
+			"time": 29,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				29
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "0f4f4185-862b-40c7-849f-8791d0623190",
+			"name": "Actuator env (403)",
+			"url": "http://localhost:8080/actuator/env",
+			"time": 9,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Código esperado: 403": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 403": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				9
+			],
+			"allTests": [
+				{
+					"Código esperado: 403": true
+				}
+			]
+		},
+		{
+			"id": "488b1b82-aa4e-4415-a7ac-5bfa54e494aa",
+			"name": "Petición sin token (401)",
+			"url": "http://localhost:8080/api/pedidos",
+			"time": 12,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Código esperado: 401": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 401": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				12
+			],
+			"allTests": [
+				{
+					"Código esperado: 401": true
+				}
+			]
+		},
+		{
+			"id": "a28081ab-529d-4682-80db-2230df9257c3",
+			"name": "Petición con token no válido (401)",
+			"url": "http://localhost:8080/api/pedidos",
+			"time": 14,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Código esperado: 401": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 401": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				14
+			],
+			"allTests": [
+				{
+					"Código esperado: 401": true
+				}
+			]
+		},
+		{
+			"id": "4d9e5197-3c28-4b93-b719-82349de269b9",
+			"name": "Ruta no prevista (403)",
+			"url": "http://localhost:8080/api/inventada",
+			"time": 9,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Código esperado: 403": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 403": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				9
+			],
+			"allTests": [
+				{
+					"Código esperado: 403": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 2229,
+	"collection": {
+		"requests": [
+			{
+				"id": "df37e9d8-9834-456c-9412-d4b3134e6aea",
+				"method": "POST"
+			},
+			{
+				"id": "7a36427c-f8a7-4c3c-a344-421a80ce6257",
+				"method": "POST"
+			},
+			{
+				"id": "aad490cf-11ed-4d38-a967-77fcd32a0d36",
+				"method": "POST"
+			},
+			{
+				"id": "46cfe96c-cceb-4c33-9deb-00cbcd0c176d",
+				"method": "POST"
+			},
+			{
+				"id": "d98a1c85-0325-4e22-a9fc-74089fed095e",
+				"method": "POST"
+			},
+			{
+				"id": "c66c0faa-c1e3-4faf-a79a-48bd09a75de2",
+				"method": "GET"
+			},
+			{
+				"id": "2ce9d0cb-7261-4677-b054-7dd2f38c84b2",
+				"method": "GET"
+			},
+			{
+				"id": "9c1f60ac-81d1-47f4-8c1e-349f5e1680f8",
+				"method": "GET"
+			},
+			{
+				"id": "ca262cf9-5757-4e45-8a88-49d24f16f030",
+				"method": "GET"
+			},
+			{
+				"id": "af9d94cc-266a-4b2e-b386-50d8a417d5d7",
+				"method": "GET"
+			},
+			{
+				"id": "f92cebeb-8f7b-4e68-9fb5-2814774a8569",
+				"method": "GET"
+			},
+			{
+				"id": "0a36d29f-c58d-4e4e-a683-9897ed3126d2",
+				"method": "POST"
+			},
+			{
+				"id": "fd00ec25-8236-4927-aecf-2eae01fc77a9",
+				"method": "POST"
+			},
+			{
+				"id": "ef2c6d23-855e-4713-a896-fcfa0c1ba341",
+				"method": "POST"
+			},
+			{
+				"id": "348097f0-89f0-4726-b1c5-11305056b634",
+				"method": "POST"
+			},
+			{
+				"id": "075c1836-1a9c-496d-8dab-6826747ec4fa",
+				"method": "PUT"
+			},
+			{
+				"id": "1147e2aa-5dfd-4036-9aeb-b9bceb80960e",
+				"method": "DELETE"
+			},
+			{
+				"id": "791c5891-fb3e-4e5b-8c5c-ea6ea88df895",
+				"method": "DELETE"
+			},
+			{
+				"id": "b268d701-2f0b-40e4-9a09-52b834b9dbbe",
+				"method": "GET"
+			},
+			{
+				"id": "4a8395a7-5fe9-4d37-bea5-cfc59a2e10ca",
+				"method": "GET"
+			},
+			{
+				"id": "b1ce25b5-f793-40ad-97f5-ddb63c98944e",
+				"method": "GET"
+			},
+			{
+				"id": "b2e17245-cdaf-4bf7-be3b-325e6b0d359e",
+				"method": "GET"
+			},
+			{
+				"id": "fb7e66f7-6c06-4f33-b57e-d4c4b3eac86f",
+				"method": "POST"
+			},
+			{
+				"id": "39748c21-2d18-46a6-95a1-a816eed69094",
+				"method": "POST"
+			},
+			{
+				"id": "36561952-7156-400b-9d85-39bae734d476",
+				"method": "POST"
+			},
+			{
+				"id": "e7ce1bde-2d61-4305-9abb-3ca83baef5af",
+				"method": "POST"
+			},
+			{
+				"id": "ea6f9f76-30c1-4b05-ae99-d2ae009e3c86",
+				"method": "POST"
+			},
+			{
+				"id": "804e4469-8485-4fd6-8dae-45981ba08235",
+				"method": "POST"
+			},
+			{
+				"id": "68fcf618-2076-46f2-8908-b8564938f1c5",
+				"method": "POST"
+			},
+			{
+				"id": "1130f602-f225-476b-b2f7-399d8dc5b8a2",
+				"method": "POST"
+			},
+			{
+				"id": "0d5bfb62-ecc5-483f-b8ed-4cbb7c0c8fcb",
+				"method": "POST"
+			},
+			{
+				"id": "067c596e-017c-454a-a0ee-a6a03181e6b9",
+				"method": "POST"
+			},
+			{
+				"id": "d37d63ce-f298-4ca9-9ea8-f41139beedde",
+				"method": "GET"
+			},
+			{
+				"id": "bcd65ad6-631d-4c55-9646-27c9a521c0ef",
+				"method": "PUT"
+			},
+			{
+				"id": "5578542e-ea8e-4a32-a461-a415ea9c6752",
+				"method": "PUT"
+			},
+			{
+				"id": "79079379-047d-457d-a5ef-36ab372fe691",
+				"method": "GET"
+			},
+			{
+				"id": "32c0a407-4004-429c-9dd1-e958a0a7add2",
+				"method": "GET"
+			},
+			{
+				"id": "45789f41-64e8-47aa-956b-51d3a747cbee",
+				"method": "GET"
+			},
+			{
+				"id": "0f4f4185-862b-40c7-849f-8791d0623190",
+				"method": "GET"
+			},
+			{
+				"id": "488b1b82-aa4e-4415-a7ac-5bfa54e494aa",
+				"method": "GET"
+			},
+			{
+				"id": "a28081ab-529d-4682-80db-2230df9257c3",
+				"method": "GET"
+			},
+			{
+				"id": "4d9e5197-3c28-4b93-b719-82349de269b9",
+				"method": "GET"
+			}
+		]
+	}
+}

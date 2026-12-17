@@ -15,6 +15,8 @@ Los dos parten de una **aplicación base** común: una API REST de gestión de p
 
 - [Docker](https://docs.docker.com/get-docker/) con Docker Compose v2 (`docker compose`).
 - Un cliente HTTP: `curl` o [Postman](https://www.postman.com/) (cada caso incluye una colección).
+- [Git](https://git-scm.com/), para clonar el repositorio. En Windows, clónalo con `git clone -c core.autocrlf=false <url del repositorio>`, para que los ficheros conserven los finales de línea de Linux (LF) con los que están en el repositorio.
+- Si usas Postman, sube el tamaño máximo de respuesta (*Max response size*, en los ajustes de Postman) a 100 MB: el paso 5 del caso API4 devuelve unos 15 MB.
 - Opcional, solo para compilar fuera de Docker: JDK 21 y Maven 3.9 o posterior.
 
 No hace falta instalar Java ni PostgreSQL: Docker Compose compila la aplicación y arranca la base de datos.
@@ -31,7 +33,8 @@ No hace falta instalar Java ni PostgreSQL: Docker Compose compila la aplicación
 │   ├── evidencias/       # Capturas y logs de las ejecuciones de la ficha
 │   ├── vulnerable/       # Proyecto Spring Boot independiente
 │   └── corregido/        # Proyecto Spring Boot independiente
-└── …
+├── …
+└── verificacion-entorno-limpio/  # Comprobación de la guía en un equipo limpio (ejecución e3)
 ```
 
 Cada carpeta `base/`, `*/vulnerable/` y `*/corregido/` es un proyecto Maven independiente, con su propio `pom.xml`, `Dockerfile` y `docker-compose.yml`.
@@ -44,9 +47,9 @@ Cada carpeta `base/`, `*/vulnerable/` y `*/corregido/` es un proyecto Maven inde
 | API2:2023 Broken Authentication | [`api2-autenticacion-rota/`](api2-autenticacion-rota/README.md) | Disponible |
 | API3:2023 Broken Object Property Level Authorization | [`api3-bopla/`](api3-bopla/README.md) | Disponible |
 | API4:2023 Unrestricted Resource Consumption | [`api4-consumo-recursos/`](api4-consumo-recursos/README.md) | Disponible |
-| API5:2023 Broken Function Level Authorization | — | Pendiente |
-| API6:2023 Unrestricted Access to Sensitive Business Flows | — | Pendiente |
-| API8:2023 Security Misconfiguration | — | Pendiente |
+| API5:2023 Broken Function Level Authorization | [`api5-bfla/`](api5-bfla/README.md) | Disponible |
+| API6:2023 Unrestricted Access to Sensitive Business Flows | [`api6-flujos-sensibles/`](api6-flujos-sensibles/README.md) | Disponible |
+| API8:2023 Security Misconfiguration | [`api8-mala-configuracion/`](api8-mala-configuracion/README.md) | Disponible |
 
 ## Cómo arrancar un proyecto
 
@@ -200,9 +203,13 @@ La colección `postman/pedidos-base.postman_collection.json` incluye todos los e
 
 1. En Postman, **Import** y selecciona el fichero.
 2. Ejecuta primero la carpeta **0. Autenticación**: guarda los tokens de ana, bruno y admin en las variables de la colección.
-3. Ejecuta el resto de carpetas en orden, o la colección entera con el *Collection Runner*. El nombre de cada petición indica el código HTTP esperado.
+3. Ejecuta el resto de carpetas en orden, o la colección entera con el *Collection Runner*. El nombre de cada petición indica el código HTTP esperado, y un script de la colección lo comprueba: el resultado aparece en la pestaña *Test Results* y en el resumen del *Collection Runner*.
+
+La colección también sirve para comprobar que la versión corregida de un caso mantiene la funcionalidad de la base: arranca esa versión y ejecuta la colección entera. Hazlo recién arrancada, con los datos iniciales, y no después de la colección del caso: la colección de la base cuenta con esos datos (por ejemplo, con los pedidos pendientes de ana).
 
 Los tokens caducan a los 30 minutos: si empiezan a aparecer respuestas 401, repite la carpeta 0. La URL de la API está en la variable de colección `baseUrl` (`http://localhost:8080`).
+
+**Variables de token y opción *Secure*.** Algunas versiones de Postman marcan como *Secure* las variables que parecen secretos (los tokens), y entonces guardan su valor en el *Vault*. Con esa opción marcada, los scripts del login no actualizan la variable y las peticiones envían un token antiguo, por ejemplo uno de una ejecución anterior con otro rol, y los resultados no son los esperados. Después de importar cualquier colección (la de la base o la de un caso), abre su pestaña **Variables** y desmarca *Secure* en las variables de token (`tokenAna`, `tokenBruno`, `tokenAdmin`…).
 
 ### Formato de los errores
 

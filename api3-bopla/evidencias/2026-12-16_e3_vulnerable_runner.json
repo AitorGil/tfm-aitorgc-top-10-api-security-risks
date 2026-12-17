@@ -1,0 +1,270 @@
+{
+	"id": "79342fd5-4196-4088-872d-c51da0d6c6d3",
+	"name": "API3 - Broken Object Property Level Authorization (BOPLA)",
+	"timestamp": "2026-12-16T15:05:12.283Z",
+	"collection_id": "oculto-9f1902eb-39de-438d-ac50-87c5f40aee5e",
+	"folder_id": 0,
+	"environment_id": "0",
+	"totalPass": 8,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2026-12-16T15:05:10.103Z",
+	"totalFail": 0,
+	"results": [
+		{
+			"id": "14866709-eebc-48c1-b5d7-50269e58af59",
+			"name": "Login ana (200)",
+			"url": "http://localhost:8080/api/auth/login",
+			"time": 818,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				818
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "9b49b78a-023a-4fc3-be21-2f2bfb314e6d",
+			"name": "ana consulta su perfil (200)",
+			"url": "http://localhost:8080/api/usuarios/me",
+			"time": 45,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				45
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "3ae0bf95-0eae-4037-8428-75ca8739d1f4",
+			"name": "ana intenta listar los usuarios (403)",
+			"url": "http://localhost:8080/api/admin/usuarios",
+			"time": 26,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Código esperado: 403": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 403": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				26
+			],
+			"allTests": [
+				{
+					"Código esperado: 403": true
+				}
+			]
+		},
+		{
+			"id": "ec06fc94-7ad5-4a63-9ec4-5f252cbcc849",
+			"name": "ana cambia su nombre (200)",
+			"url": "http://localhost:8080/api/usuarios/me",
+			"time": 54,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				54
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "ec456032-3d7d-49a9-ade6-decc00dcd3a8",
+			"name": "ana se asigna el rol ADMIN (200)",
+			"url": "http://localhost:8080/api/usuarios/me",
+			"time": 16,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				16
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "3c20f9f3-63a6-4903-a3d0-466ea28ea5a4",
+			"name": "ana vuelve a iniciar sesión (200)",
+			"url": "http://localhost:8080/api/auth/login",
+			"time": 113,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				113
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "b0e2536c-e3d7-485d-a44f-4bd048971f9f",
+			"name": "ana lista los usuarios con el nuevo token (vulnerable: 200 · corregido: 403)",
+			"url": "http://localhost:8080/api/admin/usuarios",
+			"time": 45,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado en la versión vulnerable: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado en la versión vulnerable: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				45
+			],
+			"allTests": [
+				{
+					"Código esperado en la versión vulnerable: 200": true
+				}
+			]
+		},
+		{
+			"id": "84247fba-625a-45fa-b232-ff00e54b4054",
+			"name": "ana consulta su perfil (200)",
+			"url": "http://localhost:8080/api/usuarios/me",
+			"time": 13,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				13
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 1130,
+	"collection": {
+		"requests": [
+			{
+				"id": "14866709-eebc-48c1-b5d7-50269e58af59",
+				"method": "POST"
+			},
+			{
+				"id": "9b49b78a-023a-4fc3-be21-2f2bfb314e6d",
+				"method": "GET"
+			},
+			{
+				"id": "3ae0bf95-0eae-4037-8428-75ca8739d1f4",
+				"method": "GET"
+			},
+			{
+				"id": "ec06fc94-7ad5-4a63-9ec4-5f252cbcc849",
+				"method": "PUT"
+			},
+			{
+				"id": "ec456032-3d7d-49a9-ade6-decc00dcd3a8",
+				"method": "PUT"
+			},
+			{
+				"id": "3c20f9f3-63a6-4903-a3d0-466ea28ea5a4",
+				"method": "POST"
+			},
+			{
+				"id": "b0e2536c-e3d7-485d-a44f-4bd048971f9f",
+				"method": "GET"
+			},
+			{
+				"id": "84247fba-625a-45fa-b232-ff00e54b4054",
+				"method": "GET"
+			}
+		]
+	}
+}

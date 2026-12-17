@@ -1,0 +1,85 @@
+app-1  | 
+app-1  |   .   ____          _            __ _ _
+app-1  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+app-1  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+app-1  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+app-1  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+app-1  |  =========|_|==============|___/=/_/_/_/
+app-1  | 
+app-1  |  :: Spring Boot ::                (v4.2.0)
+app-1  | 
+app-1  | 2026-12-17T06:50:48.990Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] e.a.tfm.pedidos.PedidosApplication       : Starting PedidosApplication v1.0.0 using Java 21.0.13.1 with PID 1 (/app/app.jar started by app in /app)
+app-1  | 2026-12-17T06:50:48.996Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] e.a.tfm.pedidos.PedidosApplication       : No active profile set, falling back to 1 default profile: "default"
+app-1  | 2026-12-17T06:50:50.315Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+app-1  | 2026-12-17T06:50:50.413Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 82 ms. Found 4 JPA repository interfaces.
+app-1  | 2026-12-17T06:50:51.400Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+app-1  | 2026-12-17T06:50:51.425Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+app-1  | 2026-12-17T06:50:51.426Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+app-1  | 2026-12-17T06:50:51.469Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2385 ms
+app-1  | 2026-12-17T06:50:51.952Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+app-1  | 2026-12-17T06:50:52.205Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@247bbfba
+app-1  | 2026-12-17T06:50:52.207Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+app-1  | 2026-12-17T06:50:52.231Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://db:5432/pedidos (PostgreSQL 18.7)
+app-1  | 2026-12-17T06:50:52.293Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+app-1  | 2026-12-17T06:50:52.298Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.021s)
+app-1  | 2026-12-17T06:50:52.315Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+app-1  | 2026-12-17T06:50:52.358Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+app-1  | 2026-12-17T06:50:52.374Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - esquema"
+app-1  | 2026-12-17T06:50:52.411Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - datos iniciales"
+app-1  | 2026-12-17T06:50:52.419Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+app-1  | | setval |
+app-1  | +--------+
+app-1  | | 3      |
+app-1  | +--------+
+app-1  | 
+app-1  | 2026-12-17T06:50:52.420Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+app-1  | | setval |
+app-1  | +--------+
+app-1  | | 8      |
+app-1  | +--------+
+app-1  | 
+app-1  | 2026-12-17T06:50:52.421Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+app-1  | | setval |
+app-1  | +--------+
+app-1  | | 5      |
+app-1  | +--------+
+app-1  | 
+app-1  | 2026-12-17T06:50:52.421Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +--------+
+app-1  | | setval |
+app-1  | +--------+
+app-1  | | 8      |
+app-1  | +--------+
+app-1  | 
+app-1  | 2026-12-17T06:50:52.434Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.029s)
+app-1  | 2026-12-17T06:50:52.570Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+app-1  | 2026-12-17T06:50:52.676Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+app-1  | 2026-12-17T06:50:53.205Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+app-1  | 2026-12-17T06:50:53.325Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+app-1  | 	Database JDBC URL [jdbc:postgresql://db:5432/pedidos]
+app-1  | 	Database driver: PostgreSQL JDBC Driver
+app-1  | 	Database dialect: PostgreSQLDialect
+app-1  | 	Database version: 18.7
+app-1  | 	Default catalog/schema: pedidos/public
+app-1  | 	Autocommit mode: undefined/unknown
+app-1  | 	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+app-1  | 	JDBC fetch size: none
+app-1  | 	Pool: DataSourceConnectionProvider
+app-1  | 	Minimum pool size: undefined/unknown
+app-1  | 	Maximum pool size: undefined/unknown
+app-1  | 2026-12-17T06:50:54.511Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+app-1  | 2026-12-17T06:50:54.558Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+app-1  | 2026-12-17T06:50:54.722Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+app-1  | 2026-12-17T06:50:55.477Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name usuarioDetailsService
+app-1  | 2026-12-17T06:50:56.229Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+app-1  | 2026-12-17T06:50:56.313Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+app-1  | 2026-12-17T06:50:56.331Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [           main] e.a.tfm.pedidos.PedidosApplication       : Started PedidosApplication in 8.066 seconds (process running for 9.079)
+app-1  | 2026-12-17T06:53:20.555Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+app-1  | 2026-12-17T06:53:20.556Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+app-1  | 2026-12-17T06:53:20.560Z  INFO 1 --- [pedidos-api2-autenticacion-rota] [nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 4 ms
+app-1  | 2026-12-17T06:53:22.042Z  WARN 1 --- [pedidos-api2-autenticacion-rota] [nio-8080-exec-1] e.a.t.p.e.GlobalExceptionHandler         : Acceso denegado: usuario=ana peticion=GET /api/admin/usuarios
+app-1  | 2026-12-17T06:53:22.150Z  WARN 1 --- [pedidos-api2-autenticacion-rota] [nio-8080-exec-4] e.a.t.p.e.GlobalExceptionHandler         : Petición sin autenticar o con token no válido: peticion=GET /api/admin/usuarios motivo="An error occurred while attempting to decode the Jwt: Signed JWT rejected: Invalid signature"
+app-1  | 2026-12-17T06:53:22.239Z  WARN 1 --- [pedidos-api2-autenticacion-rota] [nio-8080-exec-8] e.a.t.p.e.GlobalExceptionHandler         : Petición sin autenticar o con token no válido: peticion=GET /api/usuarios/me motivo="An error occurred while attempting to decode the Jwt: Signed JWT rejected: Invalid signature"
+app-1  | 2026-12-17T06:53:22.333Z  WARN 1 --- [pedidos-api2-autenticacion-rota] [io-8080-exec-10] e.a.t.p.e.GlobalExceptionHandler         : Petición sin autenticar o con token no válido: peticion=GET /api/pedidos/4 motivo="An error occurred while attempting to decode the Jwt: Signed JWT rejected: Invalid signature"
+app-1  | 2026-12-17T06:53:22.411Z  WARN 1 --- [pedidos-api2-autenticacion-rota] [nio-8080-exec-3] e.a.t.p.e.GlobalExceptionHandler         : Petición sin autenticar o con token no válido: peticion=POST /api/pedidos/4/cancelacion motivo="An error occurred while attempting to decode the Jwt: Signed JWT rejected: Invalid signature"
+app-1  | 2026-12-17T06:53:22.503Z  WARN 1 --- [pedidos-api2-autenticacion-rota] [nio-8080-exec-6] e.a.t.p.e.GlobalExceptionHandler         : Petición sin autenticar o con token no válido: peticion=GET /api/pedidos motivo="An error occurred while attempting to decode the Jwt: Jwt expired at 2025-11-30T23:30:00Z"
+app-1  | 2026-12-17T06:53:22.599Z  WARN 1 --- [pedidos-api2-autenticacion-rota] [nio-8080-exec-9] e.a.t.p.e.GlobalExceptionHandler         : Petición sin autenticar o con token no válido: peticion=GET /api/admin/usuarios motivo="Unsupported algorithm of none"

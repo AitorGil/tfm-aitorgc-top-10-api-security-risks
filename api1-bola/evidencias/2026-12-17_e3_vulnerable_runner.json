@@ -1,0 +1,332 @@
+{
+	"id": "79a0096e-15b9-48ff-b4db-eb22066ca064",
+	"name": "API1 - Broken Object Level Authorization (BOLA)",
+	"timestamp": "2026-12-17T07:39:55.044Z",
+	"collection_id": "oculto-b6e0c5aa-515b-4a0c-b689-831c21ae7f49",
+	"folder_id": 0,
+	"environment_id": "0",
+	"totalPass": 10,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2026-12-17T07:39:52.413Z",
+	"totalFail": 0,
+	"results": [
+		{
+			"id": "d873dde1-a444-46bb-8654-ff276d67afc3",
+			"name": "Login ana (200)",
+			"url": "http://localhost:8080/api/auth/login",
+			"time": 948,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				948
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "f73d6023-fb4b-4be2-90b8-47c274fd4484",
+			"name": "Login bruno (200)",
+			"url": "http://localhost:8080/api/auth/login",
+			"time": 112,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				112
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "ec9a744b-2f7b-4297-b691-1a521d39fabf",
+			"name": "ana lista sus pedidos (200)",
+			"url": "http://localhost:8080/api/pedidos",
+			"time": 153,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				153
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "4afee5ec-7fe5-468e-b473-2b5c7281a39e",
+			"name": "ana consulta su pedido 1 (200)",
+			"url": "http://localhost:8080/api/pedidos/1",
+			"time": 36,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				36
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "955f1cac-73d7-4125-a1ca-bb481f354592",
+			"name": "ana consulta el pedido 4 de bruno (vulnerable: 200 · corregido: 404)",
+			"url": "http://localhost:8080/api/pedidos/4",
+			"time": 20,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado en la versión vulnerable: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado en la versión vulnerable: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				20
+			],
+			"allTests": [
+				{
+					"Código esperado en la versión vulnerable: 200": true
+				}
+			]
+		},
+		{
+			"id": "04a6d438-5bfb-426c-9402-1f2c7e5d7397",
+			"name": "ana consulta el pedido 5 de bruno (vulnerable: 200 · corregido: 404)",
+			"url": "http://localhost:8080/api/pedidos/5",
+			"time": 19,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado en la versión vulnerable: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado en la versión vulnerable: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				19
+			],
+			"allTests": [
+				{
+					"Código esperado en la versión vulnerable: 200": true
+				}
+			]
+		},
+		{
+			"id": "9d2c7801-240c-45f3-8317-24967a424aa9",
+			"name": "ana consulta un pedido inexistente (404)",
+			"url": "http://localhost:8080/api/pedidos/999",
+			"time": 33,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Código esperado: 404": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 404": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				33
+			],
+			"allTests": [
+				{
+					"Código esperado: 404": true
+				}
+			]
+		},
+		{
+			"id": "8d88b577-488a-4326-88ff-0191fb9ab5df",
+			"name": "ana cancela el pedido 4 de bruno (vulnerable: 200 · corregido: 404)",
+			"url": "http://localhost:8080/api/pedidos/4/cancelacion",
+			"time": 57,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado en la versión vulnerable: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado en la versión vulnerable: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				57
+			],
+			"allTests": [
+				{
+					"Código esperado en la versión vulnerable: 200": true
+				}
+			]
+		},
+		{
+			"id": "11046193-a5ac-4415-9e78-fe9a05b794fb",
+			"name": "bruno consulta su pedido 4 (200)",
+			"url": "http://localhost:8080/api/pedidos/4",
+			"time": 18,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				18
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "5993c0d8-b0e8-44e2-9755-d30a70783317",
+			"name": "ana cancela su pedido 1 (200)",
+			"url": "http://localhost:8080/api/pedidos/1/cancelacion",
+			"time": 19,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				19
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 1415,
+	"collection": {
+		"requests": [
+			{
+				"id": "d873dde1-a444-46bb-8654-ff276d67afc3",
+				"method": "POST"
+			},
+			{
+				"id": "f73d6023-fb4b-4be2-90b8-47c274fd4484",
+				"method": "POST"
+			},
+			{
+				"id": "ec9a744b-2f7b-4297-b691-1a521d39fabf",
+				"method": "GET"
+			},
+			{
+				"id": "4afee5ec-7fe5-468e-b473-2b5c7281a39e",
+				"method": "GET"
+			},
+			{
+				"id": "955f1cac-73d7-4125-a1ca-bb481f354592",
+				"method": "GET"
+			},
+			{
+				"id": "04a6d438-5bfb-426c-9402-1f2c7e5d7397",
+				"method": "GET"
+			},
+			{
+				"id": "9d2c7801-240c-45f3-8317-24967a424aa9",
+				"method": "GET"
+			},
+			{
+				"id": "8d88b577-488a-4326-88ff-0191fb9ab5df",
+				"method": "POST"
+			},
+			{
+				"id": "11046193-a5ac-4415-9e78-fe9a05b794fb",
+				"method": "GET"
+			},
+			{
+				"id": "5993c0d8-b0e8-44e2-9755-d30a70783317",
+				"method": "POST"
+			}
+		]
+	}
+}

@@ -1,0 +1,262 @@
+{
+	"id": "b6ddad8a-9484-450f-b8df-d0664266f5a0",
+	"name": "API4 - Unrestricted Resource Consumption",
+	"timestamp": "2026-12-16T16:05:41.271Z",
+	"collection_id": "oculto-27e5adfa-eef1-465b-b3fa-8ba3e07c2473",
+	"folder_id": 0,
+	"environment_id": "0",
+	"totalPass": 15,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2026-12-16T16:05:37.857Z",
+	"totalFail": 0,
+	"results": [
+		{
+			"id": "ce024ab1-cf57-4dab-af1d-fc1685d6f0b9",
+			"name": "Login ana (200)",
+			"url": "http://localhost:8080/api/auth/login",
+			"time": 1035,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1035
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "77ba7dd7-2eff-4c1a-bbff-04545d34f636",
+			"name": "Login bruno (200)",
+			"url": "http://localhost:8080/api/auth/login",
+			"time": 113,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				113
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		},
+		{
+			"id": "3a1b0e5f-835f-41a1-8e35-3f0e943d4382",
+			"name": "ana lista los productos (200)",
+			"url": "http://localhost:8080/api/productos",
+			"time": 128,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true,
+				"Productos devueltos: 20 de 100008": true,
+				"Tamaño de página aplicado: 20": true,
+				"Tamaño de la respuesta: 3 KB · tiempo: 128 ms": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Productos devueltos: 20 de 100008": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Tamaño de página aplicado: 20": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Tamaño de la respuesta: 3 KB · tiempo: 128 ms": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				128
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true,
+					"Productos devueltos: 20 de 100008": true,
+					"Tamaño de página aplicado: 20": true,
+					"Tamaño de la respuesta: 3 KB · tiempo: 128 ms": true
+				}
+			]
+		},
+		{
+			"id": "df11a68e-16d3-4b21-bae6-0ec84498c003",
+			"name": "ana lista 50 productos (200)",
+			"url": "http://localhost:8080/api/productos?size=50",
+			"time": 34,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true,
+				"Productos devueltos: 50 de 100008": true,
+				"Tamaño de página aplicado: 50": true,
+				"Tamaño de la respuesta: 7 KB · tiempo: 34 ms": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Productos devueltos: 50 de 100008": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Tamaño de página aplicado: 50": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Tamaño de la respuesta: 7 KB · tiempo: 34 ms": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				34
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true,
+					"Productos devueltos: 50 de 100008": true,
+					"Tamaño de página aplicado: 50": true,
+					"Tamaño de la respuesta: 7 KB · tiempo: 34 ms": true
+				}
+			]
+		},
+		{
+			"id": "1a0bc8df-5461-4f32-9a48-312a9ff202df",
+			"name": "ana pide un millón de productos por página (200)",
+			"url": "http://localhost:8080/api/productos?size=1000000",
+			"time": 831,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true,
+				"Productos devueltos: 100008 de 100008": true,
+				"Tamaño de página aplicado: 1000000": true,
+				"Tamaño de la respuesta: 15247 KB · tiempo: 831 ms": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Productos devueltos: 100008 de 100008": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Tamaño de página aplicado: 1000000": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Tamaño de la respuesta: 15247 KB · tiempo: 831 ms": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				831
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true,
+					"Productos devueltos: 100008 de 100008": true,
+					"Tamaño de página aplicado: 1000000": true,
+					"Tamaño de la respuesta: 15247 KB · tiempo: 831 ms": true
+				}
+			]
+		},
+		{
+			"id": "48c1afe1-aa1e-44d0-a47b-f87f1651d654",
+			"name": "bruno consulta el producto 1 (200)",
+			"url": "http://localhost:8080/api/productos/1",
+			"time": 29,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código esperado: 200": true
+			},
+			"testPassFailCounts": {
+				"Código esperado: 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				29
+			],
+			"allTests": [
+				{
+					"Código esperado: 200": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 2170,
+	"collection": {
+		"requests": [
+			{
+				"id": "ce024ab1-cf57-4dab-af1d-fc1685d6f0b9",
+				"method": "POST"
+			},
+			{
+				"id": "77ba7dd7-2eff-4c1a-bbff-04545d34f636",
+				"method": "POST"
+			},
+			{
+				"id": "3a1b0e5f-835f-41a1-8e35-3f0e943d4382",
+				"method": "GET"
+			},
+			{
+				"id": "df11a68e-16d3-4b21-bae6-0ec84498c003",
+				"method": "GET"
+			},
+			{
+				"id": "1a0bc8df-5461-4f32-9a48-312a9ff202df",
+				"method": "GET"
+			},
+			{
+				"id": "48c1afe1-aa1e-44d0-a47b-f87f1651d654",
+				"method": "GET"
+			}
+		]
+	}
+}

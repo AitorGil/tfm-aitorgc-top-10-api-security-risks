@@ -92,7 +92,7 @@ Resultados medidos en el entorno de desarrollo (Docker Desktop con unos 3,7 GB d
 
 Los valores dependen del equipo, pero la diferencia entre las dos versiones se repite. La JVM de la aplicación tiene un máximo de unos 940 MB de memoria (la cuarta parte de la del contenedor), y 20 respuestas de 15 MB a la vez, con sus entidades y DTO, se acercan a ese límite: por eso, según cómo coincidan las peticiones, la aplicación responde lenta o se queda sin memoria.
 
-**Con Postman.** Importa la colección del caso y ejecuta las carpetas en orden (pasos 1 a 5 y 7). Las peticiones de listado muestran en la pestaña *Test Results* cuántos productos traen, el tamaño de página aplicado, cuánto ocupa la respuesta y cuánto ha tardado. Postman no puede enviar 20 peticiones a la vez, así que el paso 6 se hace con `curl`. Para el paso 7, envía la petición de bruno desde Postman mientras se ejecuta el script del paso 6.
+**Con Postman.** Importa la colección del caso, escribe en la variable de colección `version` la versión que vas a probar (`vulnerable` o `corregido`) y ejecuta las carpetas en orden (pasos 1 a 5 y 7). Antes de ejecutarla, sube a 100 MB el tamaño máximo de respuesta de Postman (*Max response size*, en sus ajustes), para que quepa la respuesta del paso 5 (unos 15 MB). La pestaña *Test Results* de cada petición indica si el código es el esperado y, en las de listado, cuántos productos traen, el tamaño de página aplicado, cuánto ocupa la respuesta y cuánto ha tardado. Postman no puede enviar 20 peticiones a la vez, así que el paso 6 se hace con `curl`. Para el paso 7, envía la petición de bruno desde Postman mientras se ejecuta el script del paso 6.
 
 **Con `curl`.**
 

@@ -1,0 +1,11 @@
+# Memoria del TFM: no se publica en el repositorio
+/AitorGilCallejo*.docx
+/AitorGilCallejo*.md
+# Plantilla de la memoria (solo como referencia)
+/plantilla_individual.docx
+# Ficheros temporales de Word
+~$*
+# Figuras generadas para la memoria (tampoco se publican)
+/figuras-memoria/
+# Documentos antiguos
+/old/

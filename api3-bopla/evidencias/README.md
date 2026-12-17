@@ -1,6 +1,6 @@
 # Evidencias del caso API3 (BOPLA)
 
-En esta carpeta se guardan las evidencias de cada ejecución de la ficha de prueba (apartados 3 y 6 del [README del caso](../README.md)). Cada ficha se ejecuta al menos dos veces: una durante la implementación del caso y otra durante la verificación de reproducibilidad, partiendo siempre del ejemplo reiniciado (`docker compose down` y `docker compose up --build`).
+En esta carpeta se guardan las evidencias de cada ejecución de la ficha de prueba (apartados 3 y 6 del [README del caso](../README.md)). Cada ficha se ejecuta al menos dos veces: una durante la implementación del caso y otra durante la verificación de reproducibilidad, partiendo siempre del ejemplo reiniciado (`docker compose down` y `docker compose up --build`). Hay además una tercera ejecución (e3), más ligera, en un equipo limpio con Windows 11: la colección de Postman del caso, ejecutada con el *Collection Runner* y sin capturas paso a paso (ver [Verificación en un equipo limpio](../../verificacion-entorno-limpio/README.md)).
 
 ## Qué se guarda
 
@@ -20,7 +20,7 @@ En esta carpeta se guardan las evidencias de cada ejecución de la ficha de prue
 2026-12-04_e1_corregido_logs.log
 ```
 
-- `<ejecución>`: `e1` (implementación) o `e2` (verificación de reproducibilidad).
+- `<ejecución>`: `e1` (implementación), `e2` (verificación de reproducibilidad) o `e3` (comprobación en un equipo limpio; sus ficheros se nombran como se indica en el último apartado).
 - `<versión>`: `vulnerable` o `corregido`.
 
 ## Registro de resultados
@@ -57,3 +57,22 @@ Una fila por paso y versión. «Resultado obtenido» recoge lo observado (códig
 | 04/12/2026 | e2 | corregido | 6 | 200 con un token nuevo con `"rol": "USER"` | 200 con un token nuevo | Sí | [captura](2026-12-04_e2_corregido_paso06_ana-vuelve-a-iniciar-sesion.png) |
 | 04/12/2026 | e2 | corregido | 7 | 403 y aviso `WARN` en el log | 403 «No tienes permiso para esta operación»; segundo aviso `WARN` del log | Sí | [captura](2026-12-04_e2_corregido_paso07_ana-lista-usuarios.png) · [log](2026-12-04_e2_corregido_logs.log) |
 | 04/12/2026 | e2 | corregido | 8 | 200 con `"rol": "USER"` | 200 con `"rol": "USER"` | Sí | [captura](2026-12-04_e2_corregido_paso08_ana-consulta-su-perfil.png) |
+
+## Ejecución e3 (equipo limpio)
+
+Comprobación en un equipo limpio con Windows 11 (procedimiento y versiones en [Verificación en un equipo limpio](../../verificacion-entorno-limpio/README.md)). Cada versión se arranca de cero y se ejecuta la colección completa con el *Collection Runner* de Postman. El script de la colección compara el código HTTP de cada respuesta con el esperado. La versión corregida se arranca otra vez de cero para ejecutar la colección de la base (`postman/pedidos-base.postman_collection.json`).
+
+En lugar de una captura por paso, cada ejecución deja tres ficheros:
+
+```
+<fecha>_e3_<versión>_runner.png        # resultados del Runner
+<fecha>_e3_<versión>_runner.json       # exportación de la ejecución desde Postman
+<fecha>_e3_<versión>_logs.log          # docker compose logs de la aplicación
+<fecha>_e3_corregido_base_runner.png   # lo mismo con la colección de la base
+```
+
+| Fecha | Versión | Colección | Resultado esperado | Resultado obtenido | ¿Coincide? | Evidencia |
+|---|---|---|---|---|---|---|
+| 16/12/2026 | vulnerable | Del caso | Códigos de la columna «vulnerable»: con el nuevo token, `ana` lista los usuarios (200) | 8 de 8 tests superados: 200 en el paso 7; un aviso `WARN` (403 del paso 3) | Sí | [captura](2026-12-16_e3_vulnerable_runner.png) · [JSON](2026-12-16_e3_vulnerable_runner.json) · [log](2026-12-16_e3_vulnerable_logs.log) |
+| 16/12/2026 | corregido | Del caso | Códigos de la columna «corregido»: 403 en el paso 7, con aviso `WARN` | 8 de 8 tests superados: 403 en el paso 7; 2 avisos `WARN` (`GET /api/admin/usuarios`, pasos 3 y 7) | Sí | [captura](2026-12-16_e3_corregido_runner.png) · [JSON](2026-12-16_e3_corregido_runner.json) · [log](2026-12-16_e3_corregido_logs.log) |
+| 17/12/2026 | corregido | De la base | Todos los códigos esperados: la corrección mantiene la funcionalidad de la base | 42 de 42 tests superados; 10 avisos `WARN`, los de los accesos rechazados de la colección | Sí | [captura](2026-12-17_e3_corregido_base_runner.png) · [JSON](2026-12-17_e3_corregido_base_runner.json) · [log](2026-12-17_e3_corregido_base_logs.log) |
