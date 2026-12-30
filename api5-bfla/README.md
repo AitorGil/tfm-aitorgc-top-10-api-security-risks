@@ -97,7 +97,7 @@ Los pasos 5 a 8 demuestran el fallo, y el paso 10, su impacto. El paso 9 muestra
 
 Los pasos 3 y 7 usan la misma ruta (`/api/productos/...`) con distinto método: `GET` está permitido a cualquier usuario y `PUT` no tiene regla. Es uno de los patrones que señala OWASP: cambiar el método de una petición permitida para hacer una operación reservada.
 
-**Con Postman.** Importa la colección del caso, escribe en la variable de colección `version` la versión que vas a probar (`vulnerable` o `corregido`) y ejecuta las carpetas en orden: la pestaña *Test Results* de cada petición indica si el código es el esperado. El nombre de cada petición indica el código esperado en cada versión, por ejemplo «ana crea un producto (vulnerable: 201 · corregido: 403)». La petición del paso 6 guarda el id del producto creado para eliminarlo en el paso 8. Con Burp Suite, basta con interceptar una petición de ana a `/api/productos/1` y cambiar el método y el cuerpo (cambia el puerto del proxy de Burp, por ejemplo, a `8081`, para que no choque con la API).
+**Con Postman.** Importa la colección del caso, escribe en la variable de colección `version` la versión que vas a probar (`vulnerable` o `corregido`) y ejecuta las carpetas en orden: la pestaña *Test Results* de cada petición indica si el código es el esperado. El nombre de cada petición indica el código esperado en cada versión, por ejemplo «ana crea un producto (vulnerable: 201 · corregido: 403)». La petición del paso 6 guarda el id del producto creado para eliminarlo en el paso 8.
 
 **Con `curl`.**
 

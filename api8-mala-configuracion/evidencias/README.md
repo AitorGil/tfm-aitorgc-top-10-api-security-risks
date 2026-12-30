@@ -6,7 +6,7 @@ En esta carpeta se guardan las evidencias de cada ejecución de la ficha de prue
 
 | Tipo | Formato | Cómo se obtiene |
 |---|---|---|
-| Capturas de pantalla | `.png` | Postman o Burp Suite, una por paso relevante (como mínimo, los pasos 2 a 9). Pulsa **Send** antes de cada captura, para que la respuesta sea de esta ejecución. En el paso 6 de la versión vulnerable, Postman muestra el código (200 OK) y el tamaño (más de 50 MB), pero no el cuerpo, porque supera su límite de 50 MB: basta con capturar eso. **No guardes el volcado de memoria** en esta carpeta. |
+| Capturas de pantalla | `.png` | Postman, una por paso relevante (como mínimo, los pasos 2 a 9). Pulsa **Send** antes de cada captura, para que la respuesta sea de esta ejecución. En el paso 6 de la versión vulnerable, Postman muestra el código (200 OK) y el tamaño (más de 50 MB), pero no el cuerpo, porque supera su límite de 50 MB: basta con capturar eso. **No guardes el volcado de memoria** en esta carpeta. |
 | Logs de la aplicación | `.log` | `docker compose logs app > <fichero>.log` desde la carpeta del ejemplo, al terminar la ejecución y antes de `docker compose down`. |
 
 ## Nombres de los ficheros

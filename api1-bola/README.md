@@ -81,7 +81,7 @@ Las dos versiones del caso usan el puerto 8080 y el mismo nombre de proyecto de 
 
 Los pasos 5, 6, 8 y 9 demuestran el fallo. Los pasos 3, 4 y 10 son el uso legítimo, que funciona igual en las dos versiones: en particular, el paso 10 comprueba que el propietario sigue pudiendo cancelar sus pedidos.
 
-**Con Postman.** Importa la colección del caso, escribe en la variable de colección `version` la versión que vas a probar (`vulnerable` o `corregido`) y ejecuta las carpetas en orden: la pestaña *Test Results* de cada petición indica si el código es el esperado. El nombre de cada petición indica el código esperado en cada versión, por ejemplo «ana consulta el pedido 4 de bruno (vulnerable: 200 · corregido: 404)». Para interceptar y modificar las peticiones con Burp Suite, configura Postman para que use Burp como proxy (por defecto, `127.0.0.1:8080` en Burp, que choca con la API: cambia el puerto del proxy de Burp, por ejemplo, a `8081`).
+**Con Postman.** Importa la colección del caso, escribe en la variable de colección `version` la versión que vas a probar (`vulnerable` o `corregido`) y ejecuta las carpetas en orden: la pestaña *Test Results* de cada petición indica si el código es el esperado. El nombre de cada petición indica el código esperado en cada versión, por ejemplo «ana consulta el pedido 4 de bruno (vulnerable: 200 · corregido: 404)».
 
 **Con `curl`.**
 

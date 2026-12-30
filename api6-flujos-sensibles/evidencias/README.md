@@ -6,7 +6,7 @@ En esta carpeta se guardan las evidencias de cada ejecución de la ficha de prue
 
 | Tipo | Formato | Cómo se obtiene |
 |---|---|---|
-| Capturas de pantalla | `.png` | Postman o Burp Suite, una por paso relevante (como mínimo, los pasos 3 a 11). Pulsa **Send** antes de cada captura, para que la respuesta sea de esta ejecución. En el paso 7, captura la respuesta del quinto envío con la pestaña *Test Results* abierta («Envío 5 de 5»). |
+| Capturas de pantalla | `.png` | Postman, una por paso relevante (como mínimo, los pasos 3 a 11). Pulsa **Send** antes de cada captura, para que la respuesta sea de esta ejecución. En el paso 7, captura la respuesta del quinto envío con la pestaña *Test Results* abierta («Envío 5 de 5»). |
 | Logs de la aplicación | `.log` | `docker compose logs app > <fichero>.log` desde la carpeta del ejemplo, al terminar la ejecución y antes de `docker compose down`. En este caso no se espera ningún aviso `WARN`: el log sirve para comprobar que el ejemplo se arrancó con los datos iniciales. |
 
 ## Nombres de los ficheros

@@ -97,7 +97,7 @@ El token caducado del paso 9 está firmado correctamente con la clave ficticia d
 
 **Con Postman.** Importa la colección del caso, escribe en la variable de colección `version` la versión que vas a probar (`vulnerable` o `corregido`) y ejecuta las carpetas en orden: la pestaña *Test Results* de cada petición indica si el código es el esperado. El login de ana guarda su token y, a partir de él, fabrica los tokens manipulados de los pasos 5 a 8 y 10 (pestaña *Scripts* de la petición). El mismo script guarda también el token caducado del paso 9, que va escrito en él: como valor inicial de una variable, Postman puede dejarlo vacío al importar la colección. El nombre de cada petición indica el código esperado en cada versión, por ejemplo «ana se da el rol ADMIN en el token (vulnerable: 200 · corregido: 401)».
 
-Para manipular el token a mano, puedes pegarlo en un decodificador de JWT o, con Burp Suite, usar la extensión *JWT Editor*, que permite cambiar los claims de la petición interceptada sin volver a firmarla. Para que Postman pase por Burp, configura Burp como proxy de Postman (por defecto, `127.0.0.1:8080` en Burp, que choca con la API: cambia el puerto del proxy de Burp, por ejemplo, a `8081`).
+Para manipular el token a mano, decodifica su segunda parte (el *payload*, en Base64URL), cambia los claims y vuelve a codificarla sin tocar la firma, como hace el script de la colección (y los comandos de `curl` de abajo). Después, pega el token resultante en la pestaña *Authorization* de la petición.
 
 **Con `curl`** (en Linux o Git Bash; `base64 -w0` es la versión de GNU).
 
