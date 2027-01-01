@@ -84,3 +84,21 @@ En lugar de una captura por paso, cada ejecución deja tres ficheros:
 | 16/12/2026 | vulnerable | Del caso | Códigos de la columna «vulnerable»: `ana` agota el stock y `bruno` recibe 409 | 20 de 20 tests superados: 201 en todos los pedidos de `ana`; 409 para `bruno` y para el pedido final de `ana`; sin avisos `WARN` | Sí | [captura](2026-12-16_e3_vulnerable_runner.png) · [JSON](2026-12-16_e3_vulnerable_runner.json) · [log](2026-12-16_e3_vulnerable_logs.log) |
 | 16/12/2026 | corregido | Del caso | Códigos de la columna «corregido»: 409 a partir del tercer pedido pendiente y `bruno` puede comprar | 20 de 20 tests superados: 409 en el tercer pedido y en las repeticiones; 201 para `bruno` y para el pedido final de `ana`; sin avisos `WARN` | Sí | [captura](2026-12-16_e3_corregido_runner.png) · [JSON](2026-12-16_e3_corregido_runner.json) · [log](2026-12-16_e3_corregido_logs.log) |
 | 17/12/2026 | corregido | De la base | Todos los códigos esperados: la corrección mantiene la funcionalidad de la base | 42 de 42 tests superados; 10 avisos `WARN`, los de los accesos rechazados de la colección | Sí | [captura](2026-12-17_e3_corregido_base_runner.png) · [JSON](2026-12-17_e3_corregido_base_runner.json) · [log](2026-12-17_e3_corregido_base_logs.log) |
+
+## Comprobación adicional: peticiones simultáneas
+
+La ficha envía los pedidos uno detrás de otro (en el paso 7, «Envío 5 de 5» cuenta envíos sucesivos, no simultáneos). Esta comprobación, descrita en el apartado 6 del [README del caso](../README.md), envía con `curl` y `xargs -P 10` diez pedidos de `ana` a la vez (5 ratones cada uno), en un ejemplo recién arrancado. Se hizo en el equipo de desarrollo (Fedora 44), con cada versión arrancada de cero.
+
+Cada ejecución deja dos ficheros:
+
+```
+<fecha>_simultaneas_<versión>_salida.txt   # comandos, códigos HTTP, cuerpo de cada respuesta y estado antes y después
+<fecha>_simultaneas_<versión>_logs.log     # docker compose logs de la aplicación
+```
+
+| Fecha | Versión | Resultado esperado | Resultado obtenido | ¿Coincide? | Evidencia |
+|---|---|---|---|---|---|
+| 01/01/2027 | corregido | Exactamente 2 pedidos aceptados (`2 201` y `8 409`): `ana` ya tenía uno pendiente | `2 201` y `8 409` «Has alcanzado el máximo de 3 pedidos pendientes…»; `ana` pasa de 1 a 3 pedidos pendientes y el stock del producto 2, de 40 a 30 | Sí | [salida](2027-01-01_simultaneas_corregido_salida.txt) · [log](2027-01-01_simultaneas_corregido_logs.log) |
+| 01/01/2027 | vulnerable | La mayoría fallan por el bloqueo optimista del producto (`@Version`) | `1 201` y `9 409` «Otra petición ha modificado los mismos datos a la vez. Vuelve a intentarlo»; el stock pasa de 40 a 35, coherente con el único pedido creado | Sí | [salida](2027-01-01_simultaneas_vulnerable_salida.txt) · [log](2027-01-01_simultaneas_vulnerable_logs.log) |
+
+En ninguna de las dos versiones hay avisos `WARN` en el log: los 409 no se registran. El código de creación de pedidos de la versión corregida coincide con el de la aplicación base salvo en los comentarios, por lo que la prueba también sirve para la base.

@@ -1,0 +1,33 @@
+# API6 (corregido): comprobación adicional con peticiones simultáneas
+# Fecha: 01/01/2027 09:57:21 CET
+# Entorno: Fedora Linux 44 (COSMIC), Docker version 29.10.2, build 57d3ebd, Docker Compose version v5.5.0
+# Ejemplo recién arrancado con docker compose up --build (datos iniciales).
+
+## Estado inicial
+$ GET /api/productos/2
+{"id":2,"nombre":"Ratón inalámbrico","descripcion":"Ratón óptico inalámbrico de 2,4 GHz","precio":24.50,"stock":40}
+$ GET /api/pedidos (ana): pedidos PENDIENTE
+1
+
+## 10 pedidos simultáneos de ana (5 ratones cada uno), como en el README del caso
+$ seq 1 10 | xargs -P 10 -I{} curl -s -o resp_{}.json -w '%{http_code}\n' -X POST http://localhost:8080/api/pedidos -H "Authorization: Bearer $TOKEN_ANA" -H 'Content-Type: application/json' -d '{"lineas":[{"productoId":2,"cantidad":5}]}' | sort | uniq -c
+      2 201
+      8 409
+
+## Cuerpo de cada respuesta (id del pedido creado o detail del error)
+Petición  1: Has alcanzado el máximo de 3 pedidos pendientes. Cancela alguno o espera a que se envíe
+Petición  2: Has alcanzado el máximo de 3 pedidos pendientes. Cancela alguno o espera a que se envíe
+Petición  3: pedido 7 creado
+Petición  4: Has alcanzado el máximo de 3 pedidos pendientes. Cancela alguno o espera a que se envíe
+Petición  5: Has alcanzado el máximo de 3 pedidos pendientes. Cancela alguno o espera a que se envíe
+Petición  6: Has alcanzado el máximo de 3 pedidos pendientes. Cancela alguno o espera a que se envíe
+Petición  7: Has alcanzado el máximo de 3 pedidos pendientes. Cancela alguno o espera a que se envíe
+Petición  8: pedido 6 creado
+Petición  9: Has alcanzado el máximo de 3 pedidos pendientes. Cancela alguno o espera a que se envíe
+Petición 10: Has alcanzado el máximo de 3 pedidos pendientes. Cancela alguno o espera a que se envíe
+
+## Estado final
+$ GET /api/productos/2
+{"id":2,"nombre":"Ratón inalámbrico","descripcion":"Ratón óptico inalámbrico de 2,4 GHz","precio":24.50,"stock":30}
+$ GET /api/pedidos (ana): pedidos PENDIENTE
+3

@@ -262,7 +262,7 @@ seq 1 10 | xargs -P 10 -I{} curl -s -o /dev/null -w '%{http_code}\n' -X POST htt
   -d '{"lineas":[{"productoId":2,"cantidad":5}]}' | sort | uniq -c
 ```
 
-En la versión corregida se aceptan exactamente 2 pedidos (`2 201` y `8 409`): ana ya tenía uno pendiente. En la vulnerable, la mayoría fallan por el bloqueo optimista del producto, como se explica en el apartado 4.
+En la versión corregida se aceptan exactamente 2 pedidos (`2 201` y `8 409`): ana ya tenía uno pendiente. En la vulnerable, la mayoría fallan por el bloqueo optimista del producto, como se explica en el apartado 4. El resultado de esta comprobación está en el [registro de evidencias](evidencias/README.md#comprobación-adicional-peticiones-simultáneas).
 
 **Criterio de corrección.** El caso se da por corregido si se cumplen las tres condiciones:
 
