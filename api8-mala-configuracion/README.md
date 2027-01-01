@@ -1,4 +1,4 @@
-# Caso 8. API8:2023 Security Misconfiguration
+# Caso 7. API8:2023 Security Misconfiguration
 
 | | |
 |---|---|

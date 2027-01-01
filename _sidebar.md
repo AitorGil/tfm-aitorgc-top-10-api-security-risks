@@ -1,0 +1,10 @@
+- [Inicio](/)
+- **Casos**
+  - [Caso 1. API1: BOLA](/api1-bola/)
+  - [Caso 2. API2: Autenticación](/api2-autenticacion-rota/)
+  - [Caso 3. API3: BOPLA](/api3-bopla/)
+  - [Caso 4. API4: Consumo de recursos](/api4-consumo-recursos/)
+  - [Caso 5. API5: BFLA](/api5-bfla/)
+  - [Caso 6. API6: Flujos sensibles](/api6-flujos-sensibles/)
+  - [Caso 7. API8: Mala configuración](/api8-mala-configuracion/)
+- [Verificación en un equipo limpio](/verificacion-entorno-limpio/)

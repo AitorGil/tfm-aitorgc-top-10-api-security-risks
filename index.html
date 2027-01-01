@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desarrollo seguro de APIs con Spring Boot</title>
+  <meta name="description" content="Guía práctica frente al OWASP API Security Top 10 (2023) con ejemplos vulnerables y corregidos en Spring Boot">
+  <!-- Docsify convierte los README.md del repositorio en una web, en el navegador y sin compilar nada.
+       Las versiones están fijadas para que la web no cambie al publicarse una versión nueva. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@5.1.0/dist/themes/core.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@5.1.0/dist/themes/addons/core-dark.min.css"
+        media="(prefers-color-scheme: dark)">
+  <style>
+    :root {
+      /* Color de acento: el azul de los títulos de la memoria. */
+      --theme-color: #0098cd;
+    }
+    /* Las tablas de las fichas de prueba son anchas: mejor desplazarlas que cortarlas. */
+    .markdown-section table {
+      display: block;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">Cargando la guía…</div>
+  <script>
+    // Repositorio en el que se consulta el código. Los README enlazan carpetas sin README
+    // (vulnerable/, corregido/, postman/, base/...), que en la web no tienen página: esos
+    // enlaces se llevan a GitHub.
+    const REPOSITORIO = 'https://github.com/AitorGil/tfm-aitorgc-top-10-api-security-risks';
+    const RAMA = 'main';
+
+    const CASOS = [
+      'api1-bola', 'api2-autenticacion-rota', 'api3-bopla', 'api4-consumo-recursos',
+      'api5-bfla', 'api6-flujos-sensibles', 'api8-mala-configuracion'
+    ];
+    // Carpetas con README.md, que Docsify sí muestra como página.
+    const CARPETAS_CON_README = new Set(['', 'verificacion-entorno-limpio/']);
+    CASOS.forEach(function (caso) {
+      CARPETAS_CON_README.add(caso + '/');
+      CARPETAS_CON_README.add(caso + '/evidencias/');
+    });
+
+    // Resuelve "." y ".." en una ruta relativa a la raíz del repositorio.
+    function normalizar(ruta) {
+      const partes = [];
+      ruta.split('/').forEach(function (parte, i, todas) {
+        if (parte === '..') {
+          partes.pop();
+        } else if (parte !== '.' && (parte !== '' || i === todas.length - 1)) {
+          partes.push(parte);
+        }
+      });
+      return partes.join('/');
+    }
+
+    // Plugin: adapta los enlaces relativos de los README, sin tener que cambiar los README.
+    //   - Enlaces a otros .md y a carpetas con README: los gestiona Docsify.
+    //   - Enlaces a carpetas sin README: van a la carpeta en GitHub.
+    //   - Enlaces a ficheros (capturas, logs, colecciones): se abren tal cual.
+    function enlacesDelRepositorio(hook, vm) {
+      hook.beforeEach(function (markdown) {
+        const fichero = (vm.route && vm.route.file) || 'README.md';
+        const carpeta = fichero.indexOf('/') >= 0 ? fichero.slice(0, fichero.lastIndexOf('/') + 1) : '';
+        return markdown.replace(/(^|[^!])\[([^\]]*)\]\(([^)\s]+)\)/g, function (enlace, antes, texto, destino) {
+          if (/^(https?:|mailto:|#|\/)/.test(destino)) {
+            return enlace;
+          }
+          const ruta = destino.split('#')[0];
+          if (/\.md$/.test(ruta)) {
+            return enlace;
+          }
+          const absoluta = normalizar(carpeta + ruta);
+          if (ruta === '' || ruta.slice(-1) === '/') {
+            if (CARPETAS_CON_README.has(absoluta)) {
+              return enlace;
+            }
+            return antes + '[' + texto + '](' + REPOSITORIO + '/tree/' + RAMA + '/' + absoluta + ')';
+          }
+          return antes + '[' + texto + '](' + absoluta + ' \':ignore\')';
+        });
+      });
+    }
+
+    window.$docsify = {
+      name: 'Desarrollo seguro de APIs con Spring Boot',
+      repo: REPOSITORIO,
+      loadSidebar: true,
+      // Un único menú para todas las carpetas.
+      alias: { '/.*/_sidebar.md': '/_sidebar.md' },
+      // En el menú, los apartados de la página abierta (hasta el nivel 2: «1. Contexto»...).
+      subMaxLevel: 2,
+      // Los enlaces relativos de cada README se resuelven desde su carpeta, como en GitHub.
+      relativePath: true,
+      auto2top: true,
+      search: {
+        placeholder: 'Buscar',
+        noData: 'Sin resultados',
+        depth: 3
+      },
+      plugins: [enlacesDelRepositorio]
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@5.1.0/dist/docsify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@5.1.0/dist/plugins/search.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@5.1.0/dist/plugins/zoom-image.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-copy-code@3.0.2/dist/docsify-copy-code.min.js"></script>
+  <!-- Resaltado de los lenguajes que usan los README (Docsify solo incluye HTML, CSS y JavaScript). -->
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-bash.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-java.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-json.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-diff.min.js"></script>
+</body>
+</html>
