@@ -11,6 +11,8 @@ Los dos parten de una **aplicación base** común: una API REST de gestión de p
 
 > **Aviso.** Los ejemplos vulnerables contienen fallos de seguridad a propósito. Ejecútalos solo en tu equipo y nunca los despliegues en un entorno accesible desde fuera. Todas las claves y contraseñas del repositorio son ficticias.
 
+**Web de la guía:** <https://aitorgil.github.io/tfm-aitorgc-top-10-api-security-risks/>. Se genera con [Docsify](https://docsify.js.org/) a partir de estos mismos README, sin ningún paso de compilación. Para verla en local, ejecuta `python3 -m http.server 8000` desde la raíz del repositorio y abre `http://localhost:8000`.
+
 ## Requisitos previos
 
 - [Docker](https://docs.docker.com/get-docker/) con Docker Compose v2 (`docker compose`).
@@ -25,6 +27,9 @@ No hace falta instalar Java ni PostgreSQL: Docker Compose compila la aplicación
 
 ```
 /
+├── index.html            # Web de la guía (Docsify), generada a partir de los README
+├── _sidebar.md           # Menú lateral de la web
+├── .nojekyll             # Para que GitHub Pages publique _sidebar.md
 ├── base/                 # Aplicación base de referencia (sin vulnerabilidades)
 ├── postman/              # Colección de Postman con todos los endpoints de la base
 ├── api1-bola/            # Un directorio por cada riesgo seleccionado
